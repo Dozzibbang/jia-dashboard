@@ -619,7 +619,10 @@ body.depart-pop #warnMsg{display:none}
   box-shadow:0 8px 18px rgba(30,158,117,.3),inset 0 -3px 0 rgba(0,90,66,.14);
   animation:dpBottlePop .36s cubic-bezier(.3,1.6,.5,1) 1;
 }
-@keyframes dpBottleBeat{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.035) rotate(-1.2deg)}}
+@keyframes dpBottleBeat{
+  0%,100%{box-shadow:0 8px 18px rgba(232,140,10,.36),inset 0 -3px 0 rgba(160,90,0,.16)}
+  50%{box-shadow:0 10px 26px rgba(232,140,10,.72),0 0 0 5px rgba(255,196,46,.3),inset 0 -3px 0 rgba(160,90,0,.16)}
+}
 @keyframes dpBottlePop{0%{transform:scale(.84)}60%{transform:scale(1.09)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){#dpBottle{animation:none}#dpBottle.done{animation:none}}
 #dpClock{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-1px;color:#E01E4E}
