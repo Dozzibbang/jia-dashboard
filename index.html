@@ -818,7 +818,7 @@ body.depart-pop #warnMsg{display:none}
   <div class="dp-back"></div>
   <div class="dp-card">
     <div id="dpTitle">🎒 지금 나갈 시간이야!</div>
-    <div id="dpSub">8시 30분 출발! 가방 챙기고 나갈 때 아래 버튼을 눌러 줘</div>
+    <div id="dpSub">8시 30분 출발! 가방이랑 물통🧃 챙기고 나갈 때 아래 버튼을 눌러 줘</div>
     <div id="dpClockWrap"><span id="dpClock">01:00</span><span id="dpClockNote">남았어</span></div>
     <button id="dpGo" type="button" data-depart-go="morning" aria-label="집에서 출발! 엄마·아빠한테 알림"><span class="dp-go-main">🎒 집에서 출발!</span><span class="dp-go-note">(엄마·아빠한테 알림)</span></button>
     <button id="dpLater" type="button" data-pop-later="1">조금 이따 누를래</button>
@@ -2855,7 +2855,7 @@ function renderDepartPopup(){
   if(tEl) tEl.textContent = swim ? '🏊‍♀️ 수영 갈 시간이야!' : ien ? '🏫 아이엔 갈 시간이야!' : fields ? '📐 필즈 갈 시간이야!' : '🎒 지금 나갈 시간이야!';
   if(sEl) sEl.textContent = (swim || ien || fields)
     ? (labelOf(st.at) + ' 출발! 나갈 때 아래 버튼을 눌러 줘')
-    : (labelOf(st.at) + ' 출발! 가방 챙기고 나갈 때 아래 버튼을 눌러 줘');
+    : (labelOf(st.at) + ' 출발! 가방이랑 물통🧃 챙기고 나갈 때 아래 버튼을 눌러 줘');
   if(leftSec > 0){
     if(cEl) cEl.textContent = pad(Math.floor(leftSec/60)) + ':' + pad(leftSec % 60);
     if(nEl) nEl.textContent = '남았어';
