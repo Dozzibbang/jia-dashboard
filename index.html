@@ -603,7 +603,25 @@ body.depart-pop #warnMsg{display:none}
 #departPop.ien #dpTitle{color:#0F4F73}
 #departPop.fields #dpTitle{color:#0F4F73}
 #dpSub{margin-top:9px;font-size:15.5px;font-weight:800;color:#7A638F;line-height:1.42;letter-spacing:-.4px;word-break:keep-all}
-#dpClockWrap{margin:15px auto 2px;display:inline-flex;align-items:baseline;gap:7px;padding:8px 18px;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 6px 16px rgba(120,60,140,.13)}
+#dpClockRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;margin:15px auto 2px}
+#dpClockWrap{display:inline-flex;align-items:baseline;gap:7px;padding:8px 18px;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 6px 16px rgba(120,60,140,.13)}
+#dpBottle{
+  display:none;align-items:center;justify-content:center;gap:5px;min-height:46px;padding:7px 16px;border-radius:999px;
+  border:2.5px solid #E5890B;background:linear-gradient(160deg,#FFE873,#FFC12E);color:#78380A;
+  font-family:inherit;font-size:15.5px;font-weight:900;letter-spacing:-.5px;cursor:pointer;white-space:nowrap;
+  box-shadow:0 8px 18px rgba(232,140,10,.36),inset 0 -3px 0 rgba(160,90,0,.16);
+  animation:dpBottleBeat 1.9s ease-in-out infinite;
+}
+#dpBottle.on{display:inline-flex}
+#dpBottle:active{transform:scale(.97)}
+#dpBottle.done{
+  border-color:#1E9E75;background:linear-gradient(160deg,#86EDCC,#37CB9E);color:#07563F;
+  box-shadow:0 8px 18px rgba(30,158,117,.3),inset 0 -3px 0 rgba(0,90,66,.14);
+  animation:dpBottlePop .36s cubic-bezier(.3,1.6,.5,1) 1;
+}
+@keyframes dpBottleBeat{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.035) rotate(-1.2deg)}}
+@keyframes dpBottlePop{0%{transform:scale(.84)}60%{transform:scale(1.09)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#dpBottle{animation:none}#dpBottle.done{animation:none}}
 #dpClock{font-size:34px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-1px;color:#E01E4E}
 #departPop.swim #dpClock{color:#1187C9}
 #departPop.ien #dpClock{color:#1187C9}
@@ -631,6 +649,8 @@ body.depart-pop #warnMsg{display:none}
   #dpTitle{font-size:24px}
   #dpSub{font-size:14px}
   #dpClock{font-size:29px}
+  #dpClockRow{gap:7px}
+  #dpBottle{font-size:14px;min-height:42px;padding:6px 13px}
   #dpGo{min-height:78px}
   #dpGo .dp-go-main{font-size:21px}
 }
@@ -819,7 +839,10 @@ body.depart-pop #warnMsg{display:none}
   <div class="dp-card">
     <div id="dpTitle">🎒 지금 나갈 시간이야!</div>
     <div id="dpSub">8시 30분 출발! 가방이랑 물통🧃 챙기고 나갈 때 아래 버튼을 눌러 줘</div>
-    <div id="dpClockWrap"><span id="dpClock">01:00</span><span id="dpClockNote">남았어</span></div>
+    <div id="dpClockRow">
+      <div id="dpClockWrap"><span id="dpClock">01:00</span><span id="dpClockNote">남았어</span></div>
+      <button id="dpBottle" type="button" data-bottle="1" aria-pressed="false">🧃 물통 챙겼니? 눌러서 체크!</button>
+    </div>
     <button id="dpGo" type="button" data-depart-go="morning" aria-label="집에서 출발! 엄마·아빠한테 알림"><span class="dp-go-main">🎒 집에서 출발!</span><span class="dp-go-note">(엄마·아빠한테 알림)</span></button>
     <button id="dpLater" type="button" data-pop-later="1">조금 이따 누를래</button>
   </div>
@@ -989,7 +1012,8 @@ var DEFAULT = {
   departSwim: {day:'', time:'', tapped:false, sent:false, at:0},
   departIen: {day:'', time:'', tapped:false, sent:false, at:0},
   departFields: {day:'', time:'', tapped:false, sent:false, at:0},
-  arrive: {day:'', time:'', tapped:false, sent:false, at:0}
+  arrive: {day:'', time:'', tapped:false, sent:false, at:0},
+  bottle: {day:'', done:false}
 };
 
 var EVO = [
@@ -1170,7 +1194,18 @@ function normalize(raw){
   out.departIen = normDepart(src.departIen, tkey);
   out.departFields = normDepart(src.departFields, tkey);
   out.arrive = normDepart(src.arrive, tkey);
+  out.bottle = normBottle(src.bottle, tkey);
   return out;
+}
+/* 아침 등원 팝업의 물통 체크 — 날짜가 바뀌면 처음부터 다시 */
+function normBottle(s, tkey){
+  var o = {day:'', done:false};
+  if(s && typeof s === 'object'){
+    o.day = typeof s.day === 'string' ? s.day : '';
+    o.done = !!s.done;
+  }
+  if(o.day !== tkey) return {day:'', done:false};
+  return o;
 }
 function normDepart(dsrc, tkey){
   var s = (dsrc && typeof dsrc === 'object') ? dsrc : {};
@@ -2850,6 +2885,7 @@ function renderDepartPopup(){
   el.classList.add('on');
   document.body.classList.add('depart-pop');
   try{ el.setAttribute('aria-hidden', 'false'); }catch(e){}
+  renderDepartBottle(!(swim || ien || fields));
   var leftSec = leftSeconds(st);
   var tEl = $('#dpTitle'), sEl = $('#dpSub'), cEl = $('#dpClock'), nEl = $('#dpClockNote'), gEl = $('#dpGo');
   if(tEl) tEl.textContent = swim ? '🏊‍♀️ 수영 갈 시간이야!' : ien ? '🏫 아이엔 갈 시간이야!' : fields ? '📐 필즈 갈 시간이야!' : '🎒 지금 나갈 시간이야!';
@@ -2876,6 +2912,33 @@ function renderDepartWatch(){
   renderWarnTint();
   renderDepartPopup();
   renderArriveBtn();
+}
+/* ===== 아침 등원 팝업 · '물통 챙겼어!' 체크 배지 (하루 단위) ===== */
+function bottleEnsure(){
+  var t = dateKey(todayDate());
+  if(!state.bottle || typeof state.bottle !== 'object' || state.bottle.day !== t){
+    state.bottle = {day: t, done: false};
+  }
+  return state.bottle;
+}
+function renderDepartBottle(morning){
+  var b = $('#dpBottle');
+  if(!b) return;
+  var rec = bottleEnsure();
+  var done = !!rec.done;
+  if(morning) b.classList.add('on'); else b.classList.remove('on');
+  if(done) b.classList.add('done'); else b.classList.remove('done');
+  var label = done ? '✅ 물통 챙겼어!' : '🧃 물통 챙겼니? 눌러서 체크!';
+  if(b.textContent !== label) b.textContent = label;
+  try{ b.setAttribute('aria-pressed', done ? 'true' : 'false'); }catch(e){}
+}
+/* 체크는 언제든 토글이고, 출발 버튼은 물통 체크와 상관없이 누를 수 있다 */
+function toggleBottle(){
+  var rec = bottleEnsure();
+  rec.done = !rec.done;
+  save();
+  renderDepartBottle(true);
+  if(rec.done) ding('up');
 }
 /* ===== 집 도착 알림 (헤더 고정 버튼 · 하루 여러 번 · 15초 연타 방지) ===== */
 function arriveRecord(){
@@ -2996,6 +3059,9 @@ document.addEventListener('click', function(e){
     if(evEl.getAttribute('data-nov') === '1'){ toast('11월 한정 일정이에요 · 12월엔 저절로 사라져요'); return; }
     openEventModal(evEl.getAttribute('data-day'), evEl.getAttribute('data-date'), evEl.getAttribute('data-ev')); return;
   }
+
+  var bottleEl = t.closest('[data-bottle]');
+  if(bottleEl){ toggleBottle(); return; }
 
   var goEl = t.closest('[data-depart-go]');
   if(goEl){ sendDepart(goEl.getAttribute('data-depart-go'), false); return; }
