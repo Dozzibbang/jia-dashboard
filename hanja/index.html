@@ -1209,6 +1209,11 @@ function judgeTraceStroke(userPts, med){
 /* <<< trace-judge */
 
 function outerMedian(m){ return m.map(function(p){ return [p[0], 962 - p[1]]; }); }
+function setTraceSvgHidden(hide){
+  var el = $('#traceSvg');
+  if (hide) el.setAttribute('hidden', '');
+  else el.removeAttribute('hidden');
+}
 function traceTimersClear(){ clearTimeout(tr.hintFlashTimer); clearTimeout(tr.statusTimer); }
 function traceDefaultHint(){
   if (tr.complete && tr.n) return '처음부터 다시 쓰려면 🔄 다시 쓰기를 눌러요';
@@ -1477,14 +1482,14 @@ function applyStrokeModeUI(){
   if (mode === 'trace'){
     ensureTraceBuilt();
     $('#strokeSvg').style.display = 'none';
-    $('#traceSvg').hidden = !hasData;
+    setTraceSvgHidden(!hasData);
     $('#strokeFallback').hidden = hasData;
     stage.classList.add('tracing');
     stage.title = '';
     updateTraceUI();
   } else {
     cancelTraceDraw();
-    $('#traceSvg').hidden = true;
+    setTraceSvgHidden(true);
     $('#traceSvg').classList.remove('hint-flash');
     stage.classList.remove('tracing');
     stage.title = '눌러서 한 획씩 넘기기';
@@ -1516,7 +1521,7 @@ function openStroke(ch){
   var cn = $('#strokeCountNote');
   if (sw.n && sw.n !== e.strokes){ cn.hidden = false; cn.textContent = '한국 획수 기준 ' + e.strokes + '획 · 애니메이션은 ' + sw.n + '획 기준이에요'; }
   else { cn.hidden = true; }
-  $('#traceSvg').hidden = true;
+  setTraceSvgHidden(true);
   $('#traceSvg').innerHTML = '';
   $('#traceSvg').classList.remove('no-guide', 'hint-flash');
   applyStrokeModeUI();
