@@ -322,6 +322,7 @@ button:disabled{cursor:default}
 .stroke-char{font-size:30px;line-height:1}
 .stroke-hunum{font-size:14px;font-weight:700;color:var(--ink-soft)}
 .alias-note{margin:2px 0 6px;font-size:12.5px;font-weight:700;color:#9A7A2A;background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:12px;padding:5px 10px;display:inline-block}
+.alias-note[hidden]{display:none !important}
 .stroke-stage{position:relative;width:min(46vh,74vw,370px);width:min(46dvh,74vw,370px);aspect-ratio:1;margin:4px auto 2px;cursor:pointer}
 #strokeSvg{width:100%;height:100%;display:block;border-radius:22px;background:#FBFAFF;border:2px solid #E2DAFB}
 .stroke-fallback{width:100%;height:100%;border-radius:22px;background:#FBFAFF;border:2px solid #E2DAFB;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px}
@@ -364,12 +365,13 @@ button:disabled{cursor:default}
 @keyframes tracePop{0%{transform:scale(1.14);opacity:.35}100%{transform:scale(1);opacity:1}}
 .tr-start{fill:#8B7CF6;stroke:#fff;stroke-width:8;animation:traceDot 1.25s ease-in-out infinite;transform-box:fill-box;transform-origin:center;pointer-events:none}
 @keyframes traceDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.6}}
+.tr-end{fill:#fff;stroke:#8B7CF6;stroke-width:8;opacity:.85;pointer-events:none}
 .tr-live,.tr-flash,.tr-hintline{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .tr-live{stroke:#302C68;stroke-width:64;opacity:.9}
 .tr-flash{stroke:#FF5C7A;stroke-width:72;animation:traceFlash .68s ease-out forwards}
 @keyframes traceFlash{0%{opacity:.95}25%{opacity:.2}50%{opacity:.95}75%{opacity:.2}100%{opacity:0}}
 .tr-hintline{stroke:#8B7CF6;opacity:.55}
-#traceSvg.no-guide .tr-ghost,#traceSvg.no-guide .tr-cur,#traceSvg.no-guide .tr-start{display:none}
+#traceSvg.no-guide .tr-ghost,#traceSvg.no-guide .tr-cur,#traceSvg.no-guide .tr-start,#traceSvg.no-guide .tr-end{display:none}
 #traceSvg.hint-flash .tr-cur{animation:none}
 #traceSvg.hint-flash .tr-cur-path{animation:none}
 #traceSvg.no-guide.hint-flash .tr-cur{display:block}
@@ -592,7 +594,7 @@ button:disabled{cursor:default}
     <div class="alias-note" id="strokeCountNote" hidden></div>
     <div class="stroke-stage" id="strokeStage" title="눌러서 한 획씩 넘기기">
       <svg id="strokeSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-label="한자 획순 애니메이션"></svg>
-      <svg id="traceSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-label="한자 따라 쓰기 판" hidden></svg>
+      <svg id="traceSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="group" aria-label="한자 따라 쓰기 판" hidden></svg>
       <div class="stroke-fallback" id="strokeFallback" hidden></div>
     </div>
     <div id="strokeViewPane">
@@ -1262,7 +1264,9 @@ function renderTraceSvg(justDone){
   html += '<g class="tr-done" transform="' + TR_XF + '">' + dones + '</g>';
   if (!tr.complete && tr.cur < tr.meds.length){
     var p0 = tr.meds[tr.cur][0];
-    html += '<circle class="tr-start" cx="' + p0[0] + '" cy="' + p0[1] + '" r="24"/>';
+    var p1 = tr.meds[tr.cur][tr.meds[tr.cur].length - 1];
+    html += '<circle class="tr-start" cx="' + p0[0] + '" cy="' + p0[1] + '" r="24" role="img" aria-label="지금 쓸 획의 시작점"/>';
+    html += '<circle class="tr-end" cx="' + p1[0] + '" cy="' + p1[1] + '" r="13" role="img" aria-label="지금 쓸 획의 끝"/>';
   }
   html += '<g class="tr-fx"></g><polyline class="tr-live" points=""/>';
   svg.innerHTML = html;
