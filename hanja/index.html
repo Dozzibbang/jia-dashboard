@@ -363,15 +363,18 @@ button:disabled{cursor:default}
 .tr-done-path{fill:#302C68;stroke:#302C68;stroke-width:4}
 .tr-new{animation:tracePop .3s ease-out;transform-box:fill-box;transform-origin:center}
 @keyframes tracePop{0%{transform:scale(1.14);opacity:.35}100%{transform:scale(1);opacity:1}}
-.tr-start{fill:#8B7CF6;stroke:#fff;stroke-width:8;animation:traceDot 1.25s ease-in-out infinite;transform-box:fill-box;transform-origin:center;pointer-events:none}
-@keyframes traceDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.6}}
-.tr-end{fill:#fff;stroke:#8B7CF6;stroke-width:8;opacity:.85;pointer-events:none}
+.tr-dots{position:absolute;inset:2px;pointer-events:none;z-index:2}
+.tr-dots[hidden]{display:none !important}
+.tr-dot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;display:block}
+.tr-start-dot{width:max(13px,4.8%);aspect-ratio:1;background:#8B7CF6;border:3px solid #fff;box-shadow:0 0 0 2px rgba(139,124,246,.35);animation:traceDot 1.25s ease-in-out infinite}
+@keyframes traceDot{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}50%{transform:translate(-50%,-50%) scale(1.3);opacity:.62}}
+.tr-end-dot{width:max(8px,2.6%);aspect-ratio:1;background:#fff;border:2.5px solid #8B7CF6;opacity:.9}
 .tr-live,.tr-flash,.tr-hintline{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .tr-live{stroke:#302C68;stroke-width:64;opacity:.9}
 .tr-flash{stroke:#FF5C7A;stroke-width:72;animation:traceFlash .68s ease-out forwards}
 @keyframes traceFlash{0%{opacity:.95}25%{opacity:.2}50%{opacity:.95}75%{opacity:.2}100%{opacity:0}}
 .tr-hintline{stroke:#8B7CF6;opacity:.55}
-#traceSvg.no-guide .tr-ghost,#traceSvg.no-guide .tr-cur,#traceSvg.no-guide .tr-start,#traceSvg.no-guide .tr-end{display:none}
+#traceSvg.no-guide .tr-ghost,#traceSvg.no-guide .tr-cur{display:none}
 #traceSvg.hint-flash .tr-cur{animation:none}
 #traceSvg.hint-flash .tr-cur-path{animation:none}
 #traceSvg.no-guide.hint-flash .tr-cur{display:block}
@@ -595,6 +598,10 @@ button:disabled{cursor:default}
     <div class="stroke-stage" id="strokeStage" title="눌러서 한 획씩 넘기기">
       <svg id="strokeSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-label="한자 획순 애니메이션"></svg>
       <svg id="traceSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="group" aria-label="한자 따라 쓰기 판" hidden></svg>
+      <div class="tr-dots" id="traceDots" hidden>
+        <span class="tr-dot tr-start-dot" id="traceStartDot" role="img" aria-label="지금 쓸 획의 시작점"></span>
+        <span class="tr-dot tr-end-dot" id="traceEndDot" role="img" aria-label="지금 쓸 획의 끝"></span>
+      </div>
       <div class="stroke-fallback" id="strokeFallback" hidden></div>
     </div>
     <div id="strokeViewPane">
@@ -1262,15 +1269,23 @@ function renderTraceSvg(justDone){
   html += '<g class="tr-ghost" transform="' + TR_XF + '">' + ghost + '</g>';
   if (curPath) html += '<g class="tr-cur" transform="' + TR_XF + '">' + curPath + '</g>';
   html += '<g class="tr-done" transform="' + TR_XF + '">' + dones + '</g>';
-  if (!tr.complete && tr.cur < tr.meds.length){
-    var p0 = tr.meds[tr.cur][0];
-    var p1 = tr.meds[tr.cur][tr.meds[tr.cur].length - 1];
-    html += '<circle class="tr-start" cx="' + p0[0] + '" cy="' + p0[1] + '" r="24" role="img" aria-label="지금 쓸 획의 시작점"/>';
-    html += '<circle class="tr-end" cx="' + p1[0] + '" cy="' + p1[1] + '" r="13" role="img" aria-label="지금 쓸 획의 끝"/>';
-  }
   html += '<g class="tr-fx"></g><polyline class="tr-live" points=""/>';
   svg.innerHTML = html;
   svg.classList.toggle('no-guide', !tr.guide);
+  updateTraceDots();
+}
+function updateTraceDots(){
+  var box = $('#traceDots'), s = $('#traceStartDot'), e = $('#traceEndDot');
+  if (!box) return;
+  var show = sw.mode === 'trace' && tr.guide && tr.n && !tr.complete && tr.cur < tr.meds.length;
+  box.hidden = !show;
+  if (!show) return;
+  var p0 = tr.meds[tr.cur][0];
+  var p1 = tr.meds[tr.cur][tr.meds[tr.cur].length - 1];
+  s.style.left = (p0[0] / 1024 * 100) + '%';
+  s.style.top = (p0[1] / 1024 * 100) + '%';
+  e.style.left = (p1[0] / 1024 * 100) + '%';
+  e.style.top = (p1[1] / 1024 * 100) + '%';
 }
 function updateTraceUI(){
   var n = tr.n, c = tr.cur;
@@ -1295,6 +1310,7 @@ function updateTraceUI(){
   guideBtn.setAttribute('aria-pressed', tr.guide ? 'true' : 'false');
   guideBtn.classList.toggle('on', tr.guide);
   guideBtn.textContent = tr.guide ? '🖍️ 가이드 켜짐' : '🙈 가이드 꺼짐';
+  updateTraceDots();
   resetTraceStatus();
 }
 function ensureTraceBuilt(){
@@ -1495,6 +1511,7 @@ function applyStrokeModeUI(){
     cancelTraceDraw();
     setTraceSvgHidden(true);
     $('#traceSvg').classList.remove('hint-flash');
+    $('#traceDots').hidden = true;
     stage.classList.remove('tracing');
     stage.title = '눌러서 한 획씩 넘기기';
     if (hasData){ $('#strokeSvg').style.display = ''; $('#strokeFallback').hidden = true; }
@@ -1526,6 +1543,7 @@ function openStroke(ch){
   if (sw.n && sw.n !== e.strokes){ cn.hidden = false; cn.textContent = '한국 획수 기준 ' + e.strokes + '획 · 애니메이션은 ' + sw.n + '획 기준이에요'; }
   else { cn.hidden = true; }
   setTraceSvgHidden(true);
+  $('#traceDots').hidden = true;
   $('#traceSvg').innerHTML = '';
   $('#traceSvg').classList.remove('no-guide', 'hint-flash');
   applyStrokeModeUI();
