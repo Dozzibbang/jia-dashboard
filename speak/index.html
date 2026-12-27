@@ -268,14 +268,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
 .call-stage{
   flex:1;min-height:0;overflow-y:auto;width:100%;max-width:760px;margin:0 auto;
-  display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vh,14px);
+  display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.1vh,12px);
   padding:4px 2px 6px;-webkit-overflow-scrolling:touch;
 }
 
 /* --- 화상 프레임 --- */
 .video-area{width:100%;max-width:680px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .video-frame{
-  position:relative;width:100%;height:clamp(176px,29vh,290px);border-radius:28px;overflow:hidden;
+  position:relative;width:100%;height:clamp(156px,26.5vh,264px);border-radius:28px;overflow:hidden;
   border:3px solid #fff;box-shadow:0 16px 40px rgba(94,84,168,.20);
   background:
     radial-gradient(circle at 20% 14%, rgba(255,255,255,.96) 0, transparent 42%),
@@ -298,6 +298,21 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   font-size:12.5px;font-weight:800;color:var(--ink-soft);white-space:nowrap;
   box-shadow:0 3px 10px rgba(90,80,170,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
 }
+.voice-wave{
+  position:absolute;left:12px;bottom:12px;z-index:5;display:flex;align-items:flex-end;gap:3px;height:26px;
+  padding:4px 9px;background:rgba(255,255,255,.84);border-radius:999px;
+  box-shadow:0 3px 10px rgba(90,80,170,.12);opacity:.45;transition:opacity .2s;
+}
+.voice-wave i{display:block;width:4px;height:6px;border-radius:99px;background:var(--lav)}
+.video-frame[data-mood="speaking"] .voice-wave,
+.video-frame[data-mood="celebrating"] .voice-wave{opacity:1}
+.video-frame[data-mood="speaking"] .voice-wave i,
+.video-frame[data-mood="celebrating"] .voice-wave i{animation:waveBar .62s ease-in-out infinite}
+.voice-wave i:nth-child(2){animation-delay:.12s !important}
+.voice-wave i:nth-child(3){animation-delay:.24s !important}
+.voice-wave i:nth-child(4){animation-delay:.36s !important}
+.voice-wave i:nth-child(5){animation-delay:.1s !important}
+@keyframes waveBar{0%,100%{height:6px}50%{height:20px}}
 .pip-box{
   position:absolute;right:12px;bottom:12px;z-index:6;
   width:clamp(78px,15%,108px);aspect-ratio:3/4;border-radius:18px;border:2.5px solid #fff;
@@ -321,11 +336,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 /* --- 미아 말풍선 & 버튼 --- */
 .tutor-bubble{
   width:100%;max-width:680px;background:#fff;border:1.5px solid #fff;border-radius:26px;
-  padding:clamp(12px,2vh,18px) clamp(16px,2.6vw,24px);box-shadow:var(--shadow);text-align:center;
+  padding:clamp(10px,1.6vh,16px) clamp(14px,2.4vw,22px);box-shadow:var(--shadow);text-align:center;
 }
 .tutor-bubble.pop{animation:popIn .22s ease}
 @keyframes popIn{0%{transform:scale(.97);opacity:.7}100%{transform:scale(1);opacity:1}}
-.tutor-en{font-size:clamp(20px,3vw,30px);font-weight:800;line-height:1.32;letter-spacing:-.2px;word-break:keep-all}
+.tutor-en{font-size:clamp(19px,2.8vw,28px);font-weight:800;line-height:1.28;letter-spacing:-.2px;word-break:keep-all}
 .tutor-ko{margin-top:7px;font-size:clamp(14px,1.9vw,17px);font-weight:700;color:var(--ink-soft);word-break:keep-all}
 .action-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 .pill-btn{
@@ -606,6 +621,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+@media (max-height:640px){
+  .video-frame{height:136px}
+  .video-tools{gap:2px 8px}
+  .tutor-bubble{padding:8px 14px}
+  .tutor-en{font-size:19px}
+  .action-row{gap:6px}
+  .pill-btn{min-height:38px;padding:6px 14px}
+  .hint-tab{min-height:36px;padding:5px 12px}
+  .mic-btn{min-height:50px;padding:9px 24px;font-size:17px}
+  .call-bottom{padding-top:0}
+  .hangup-btn{min-height:40px;padding:7px 20px}
+}
 @media (max-width:560px){
   .hero-char{width:88px}
   .video-frame{height:clamp(160px,26vh,230px)}
@@ -693,6 +720,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
             <span class="vstar s1">✨</span><span class="vstar s2">⭐</span><span class="vstar s3">💫</span>
           </div>
           <div class="mood-chip" id="moodChip">🎧 통화 연결됨</div>
+          <div class="voice-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           <div class="char-scene" id="videoChar"></div>
           <button type="button" class="pip-box" id="pipBox" aria-label="내 카메라 켜기 또는 끄기">
             <video id="selfVideo" autoplay playsinline muted hidden></video>
@@ -1905,6 +1933,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     });
     state.totalStars = 0; state.completed = {}; state.completedCalls = 0; state.phrases = [];
     renderHome();
+    closeModal("settingsModal");
     showToast("학습 기록을 지웠어요!");
   }
 
@@ -2125,27 +2154,28 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         '</button>';
     }).join("");
     $("replyChips").classList.toggle("show-ko", voiceShowKo);
-    $("hintWords").hidden = !hint.data.words.length;
-    $("hintStarter").hidden = !hint.data.starter;
-    $("replyChips").hidden = !hint.data.replies.length;
+    // 처음엔 모두 숨김 — 아이가 힌트 버튼을 누른 만큼만 하나씩 열림
+    $("hintWords").hidden = true;
+    $("hintStarter").hidden = true;
+    $("replyChips").hidden = true;
     $("btnHintWords").disabled = !hint.data.words.length;
     $("btnHintStarter").disabled = !hint.data.starter;
     $("btnHintExample").disabled = !hint.data.replies.length;
   }
   function revealHint(level){
     if(!call) return;
-    if(hint.level >= level) return;
-    hint.level = level;
+    if(level > hint.level) hint.level = level;
+    var L = hint.level;
     $("hintPanel").hidden = false;
-    if(level >= 1){
+    if(L >= 1){
       $("hintWords").hidden = !hint.data.words.length;
       $("btnHintWords").classList.add("on");
     }
-    if(level >= 2){
+    if(L >= 2){
       $("hintStarter").hidden = !hint.data.starter;
       $("btnHintStarter").classList.add("on");
     }
-    if(level >= 3){
+    if(L >= 3){
       $("replyChips").hidden = !hint.data.replies.length;
       $("btnHintExample").classList.add("on");
       $("btnFallback").hidden = !(call.mode === "scenario" && hint.data.replies.length);
