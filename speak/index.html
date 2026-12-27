@@ -417,7 +417,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .done-btn{
   border:none;border-radius:999px;padding:12px 22px;min-height:56px;font-size:17px;font-weight:900;color:#fff;
   background:linear-gradient(135deg,#3FC7A2,#1F9A7B);box-shadow:0 8px 20px rgba(31,154,123,.28);
+  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s;
 }
+.done-btn:active{transform:scale(.96)}
 .ai-text-row{display:flex;gap:8px;width:100%;max-width:520px}
 .ai-text-row input{
   flex:1;min-width:0;min-height:46px;border-radius:14px;border:1.5px solid var(--lav-line);
@@ -2099,6 +2101,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     $("btnMic").classList.remove("listening");
     $("micLabel").textContent = "말하기";
     $("btnDone").hidden = true;
+    $("btnDone").textContent = "✅ 다 말했어요!";
     if(call && call.phase === "waiting"){
       $("listenStatus").textContent = (call.mode === "ai") ? "🎤 버튼을 누르고 영어로 말하거나, 아래 칸에 적어도 돼!" : "🎤 버튼을 누르고 영어로 대답해 봐!";
       setMood("idle");
@@ -2236,13 +2239,29 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     var bd = $("btnDone"); if(bd) bd.hidden = true;
   }
   /* 말 중간에 끊지 않기: 4.2초 조용하면 자동 전송, 브라우저가 먼저 끝내도 계속 다시 듣기 */
+  var finishWatchTimer = null;
+  function clearFinishWatch(){ if(finishWatchTimer){ clearTimeout(finishWatchTimer); finishWatchTimer = null; } }
+  function forceStopAndFinalize(session, c){
+    clearFinishWatch();
+    if(activeRec !== session) return;
+    if(recognition){
+      var r = recognition; recognition = null;
+      try{ if(r.abort) r.abort(); else r.stop(); }catch(e){}
+    }
+    finalizeRecognition(session, c);
+  }
   function resetSilenceTimerFor(session){
     clearSilenceTimer();
     silenceTimer = setTimeout(function(){
       if(activeRec !== session) return;
       session.silenceDone = true;
-      if(recognition){ try{ recognition.stop(); }catch(e){} }
-      else { finalizeRecognition(session, call); }
+      if(recognition){
+        try{ recognition.stop(); }catch(e){}
+        clearFinishWatch();
+        finishWatchTimer = setTimeout(function(){ forceStopAndFinalize(session, call); }, 450);
+      } else {
+        finalizeRecognition(session, call);
+      }
     }, 4200);
   }
   function combinedTranscript(session){
@@ -2250,11 +2269,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     return joined || (session.latest || "").trim();
   }
   function finalizeRecognition(session, c){
+    clearFinishWatch();
     if(activeRec !== session) return;
     activeRec = null;
     clearSilenceTimer(); clearMicWait();
-    if(!call || call !== c){ recognition = null; return; }
-    recognition = null;
+    if(!call || call !== c){
+      if(recognition){ var r0 = recognition; recognition = null; try{ if(r0.abort) r0.abort(); }catch(e){} }
+      return;
+    }
+    if(recognition){ var r1 = recognition; recognition = null; try{ if(r1.abort) r1.abort(); }catch(e){} }
     var text = combinedTranscript(session);
     c.phase = "waiting";
     setPhaseUI("waiting");
@@ -2360,10 +2383,29 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     launchRecognition(session, c, SR);
   }
   function finishListening(){
-    if(activeRec) activeRec.manual = true;
+    var s = activeRec;
+    var c = call;
     clearSilenceTimer();
-    if(recognition){ try{ recognition.stop(); }catch(e){} }
-    else if(activeRec){ finalizeRecognition(activeRec, call); }
+    clearMicWait();
+    if(!s){
+      if(c && c.phase === "listening"){ c.phase = "waiting"; setPhaseUI("waiting"); resetMicVisual(); }
+      return;
+    }
+    // 이미 한 번 눌렀는데 아직 onend가 안 온 경우엔 즉시 강제 종료
+    if(s.manual){
+      forceStopAndFinalize(s, c);
+      return;
+    }
+    s.manual = true;
+    var bd = $("btnDone");
+    if(bd) bd.textContent = "⏳ 확인 중…";
+    if(recognition){
+      try{ recognition.stop(); }catch(e){}
+      clearFinishWatch();
+      finishWatchTimer = setTimeout(function(){ forceStopAndFinalize(s, c); }, 280);
+    } else {
+      finalizeRecognition(s, c);
+    }
   }
   function handleNoSpeech(){
     if(!call) return;
