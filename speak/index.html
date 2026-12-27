@@ -2370,6 +2370,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     call.phase = "waiting";
     setPhaseUI("waiting");
     resetMicVisual();
+    $("transcript").hidden = true;
     sfx("boing");
     showNudge("앗, 잘 안 들렸나 봐! 😅 다시 한 번 말해 볼까? 원하면 ‘예시 답’을 눌러 따라 말해도 돼!");
     $("listenStatus").textContent = "🎤 다시 도전해도 좋아! 천천히 말해도 돼 😊";
@@ -2381,6 +2382,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     call.phase = "waiting";
     setPhaseUI("waiting");
     resetMicVisual();
+    $("transcript").hidden = true;
     revealHint(1); revealHint(2); revealHint(3);
     if(call.mode === "ai") $("aiTextRow").hidden = false;
     sfx("boing");
