@@ -1,0 +1,2939 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지아의 영어 전화 · 미아와 화상 영어</title>
+<meta name="apple-mobile-web-app-title" content="지아의 영어 전화">
+<meta name="application-name" content="지아의 영어 전화">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#8B7CF6">
+<meta name="description" content="미아랑 화상 통화하며 영어로 수다 떠는 지아용 영어 전화 연습 웹앱">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238B7CF6'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle'%3E%F0%9F%93%B9%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#2B2860;
+  --ink-soft:#6C69A3;
+  --ink-faint:#9A97C2;
+  --lav:#8B7CF6;
+  --lav-deep:#5A49D6;
+  --lav-soft:#EFEBFF;
+  --lav-line:#DDD6FB;
+  --mint:#3FC7A2;
+  --mint-deep:#1F9A7B;
+  --mint-soft:#E0F8F1;
+  --mint-line:#BCEBDD;
+  --cream:#FFF7E8;
+  --cream-line:#F2DFB8;
+  --gold:#F5B301;
+  --gold-deep:#B47200;
+  --gold-soft:#FFF4D1;
+  --gold-line:#F3D27A;
+  --pink:#FF7FA2;
+  --pink-deep:#E2577F;
+  --pink-soft:#FFE9EF;
+  --pink-line:#FFCFDD;
+  --sky:#56B4F5;
+  --sky-soft:#E4F4FF;
+  --card:#FFFFFF;
+  --radius:22px;
+  --shadow-sm:0 6px 18px rgba(94,84,168,.10);
+  --shadow:0 14px 36px rgba(94,84,168,.14);
+  --safe-b:env(safe-area-inset-bottom);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;min-height:100dvh;
+  font-family:"Apple SD Gothic Neo",Pretendard,"Noto Sans KR","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 8% -5%, #EDE7FF 0, transparent 42%),
+    radial-gradient(circle at 100% 0%, #DFF6EE 0, transparent 40%),
+    radial-gradient(circle at 50% 110%, #FFF3DA 0, transparent 46%),
+    linear-gradient(165deg,#F8F6FF 0%,#F3FBF8 55%,#FFFAF0 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+body.modal-open{overflow:hidden}
+button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(139,124,246,.55);outline-offset:2px}
+
+/* ================= 홈 ================= */
+.wrap{
+  max-width:1080px;margin:0 auto;
+  padding:calc(14px + env(safe-area-inset-top)) clamp(14px,3vw,28px) calc(30px + var(--safe-b));
+  display:flex;flex-direction:column;gap:16px;
+}
+.appbar{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-icon{
+  width:46px;height:46px;border-radius:16px;flex:0 0 auto;
+  background:linear-gradient(135deg,#8B7CF6,#56B4F5);color:#fff;
+  display:grid;place-items:center;font-size:24px;line-height:1;
+  box-shadow:0 6px 14px rgba(110,100,240,.3);
+}
+.brand-text h1{margin:0;font-size:clamp(20px,2.8vw,26px);font-weight:900;letter-spacing:-.6px;line-height:1.1}
+.brand-text p{margin:3px 0 0;font-size:12.5px;color:var(--ink-soft);font-weight:700}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.star-pill{
+  display:flex;align-items:center;gap:5px;background:var(--gold-soft);border:1.5px solid var(--gold-line);
+  color:#8A5B00;padding:8px 14px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap;
+}
+.star-pill b{font-size:18px;color:var(--gold-deep);line-height:1}
+.pill-action{
+  display:flex;align-items:center;gap:5px;background:#fff;border:1.5px solid var(--lav-line);
+  color:var(--lav-deep);padding:8px 14px;border-radius:999px;font-weight:800;font-size:14px;
+  min-height:42px;box-shadow:0 4px 10px rgba(110,100,200,.08);white-space:nowrap;
+}
+.pill-action .count{
+  background:var(--lav-soft);border-radius:999px;padding:1px 8px;font-size:12.5px;color:var(--lav-deep);
+}
+.hero{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:linear-gradient(130deg,rgba(255,255,255,.92),rgba(239,235,255,.72) 55%,rgba(224,248,241,.72));
+  border:1.5px solid #fff;border-radius:26px;padding:clamp(14px,2.4vw,22px) clamp(16px,2.6vw,26px);
+  box-shadow:var(--shadow-sm);
+}
+.hero-text{min-width:0}
+.hero-text h2{margin:0;font-size:clamp(18px,2.6vw,24px);font-weight:900;letter-spacing:-.4px}
+.hero-text p{margin:6px 0 0;font-size:clamp(13px,1.7vw,15px);color:var(--ink-soft);font-weight:700;line-height:1.5}
+.hero-stats{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.hero-stat{
+  background:#fff;border:1.5px solid var(--lav-line);border-radius:999px;
+  padding:5px 12px;font-size:12.5px;font-weight:800;color:var(--ink-soft);white-space:nowrap;
+}
+.hero-stat b{color:var(--lav-deep);font-size:14px}
+.hero-char{
+  position:relative;flex:0 0 auto;width:clamp(104px,14vw,156px);aspect-ratio:1;border-radius:50%;
+  background:linear-gradient(150deg,#EDE7FF,#DFF7EF);border:3px solid #fff;box-shadow:var(--shadow-sm);overflow:hidden;
+}
+.scenario-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:14px}
+.scenario-card{
+  position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;
+  border-radius:22px;border:1.5px solid rgba(255,255,255,.9);
+  background:linear-gradient(140deg,#fff 15%, var(--tint,#EFEBFF) 100%);
+  padding:16px 16px 14px;min-height:152px;
+  box-shadow:var(--shadow-sm);transition:transform .12s ease, box-shadow .12s ease;
+}
+.scenario-card:active{transform:scale(.97);box-shadow:0 4px 12px rgba(94,84,168,.12)}
+.sc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.sc-emoji{
+  width:52px;height:52px;border-radius:18px;background:rgba(255,255,255,.85);
+  display:grid;place-items:center;font-size:29px;line-height:1;box-shadow:0 4px 10px rgba(94,84,168,.08);
+}
+.sc-badge{
+  background:var(--lav-soft);color:var(--lav-deep);border-radius:999px;padding:5px 10px;
+  font-size:12px;font-weight:800;white-space:nowrap;
+}
+.sc-badge.done{background:var(--gold-soft);color:#8A5B00;border:1.5px solid var(--gold-line)}
+.sc-title{font-size:18px;font-weight:900;letter-spacing:-.3px;line-height:1.25;margin-top:2px}
+.sc-sub{font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+.sc-meta{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ink-faint)}
+.sc-meta .dot{width:4px;height:4px;border-radius:50%;background:var(--ink-faint);opacity:.6}
+
+.ai-card{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  background:linear-gradient(120deg,#F0FCF8,#FFF9EC);border:1.5px solid var(--mint-line);
+  border-radius:24px;padding:16px 18px;box-shadow:var(--shadow-sm);
+}
+.ai-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 320px}
+.ai-emoji{
+  width:48px;height:48px;border-radius:16px;background:#fff;display:grid;place-items:center;
+  font-size:26px;flex:0 0 auto;box-shadow:0 4px 10px rgba(31,154,123,.12);
+}
+.ai-left h3{margin:0;font-size:16.5px;font-weight:900}
+.ai-left p{margin:4px 0 0;font-size:13px;color:var(--ink-soft);font-weight:700;line-height:1.5}
+.ai-btn{
+  border:none;border-radius:999px;padding:12px 22px;min-height:48px;font-weight:900;font-size:14.5px;
+  color:#fff;background:linear-gradient(135deg,#3FC7A2,#1F9A7B);box-shadow:0 8px 18px rgba(31,154,123,.26);white-space:nowrap;
+}
+.ai-btn.ghost{background:#fff;color:var(--mint-deep);border:1.5px solid var(--mint-line);box-shadow:none}
+.foot-note{font-size:12px;color:var(--ink-faint);font-weight:700;text-align:center;line-height:1.6;padding:2px 8px}
+
+/* ================= 미아 캐릭터 (SVG) ================= */
+.char-scene{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.mia-svg{height:98%;max-width:94%;overflow:visible}
+.char-bounce{transform-box:fill-box;transform-origin:center bottom;transition:transform .45s ease;animation:miaIdleBreathe 3.6s ease-in-out infinite}
+.char-eye{transform-box:fill-box;transform-origin:center;animation:miaBlink 4.8s infinite}
+.brow{transform-box:fill-box;transform-origin:center;transition:transform .25s ease}
+.ponytail{transform-box:fill-box;transform-origin:15% 12%;animation:miaPony 3.4s ease-in-out infinite}
+.hand-wave{transform-box:fill-box;transform-origin:10% 92%}
+.mouth-talk,.mouth-big,.sparkles,.think-bubble{display:none}
+.mouth-talk{transform-box:fill-box;transform-origin:center top}
+.mouth-big{transform-box:fill-box;transform-origin:center top}
+.sparkles{transform-box:fill-box;transform-origin:center}
+.think-bubble{transform-box:fill-box;transform-origin:center}
+
+[data-mood="idle"] .hand-wave{animation:miaWave 2.6s ease-in-out infinite}
+[data-mood="ringing"] .char-bounce{animation:miaBounce .9s ease-in-out infinite}
+[data-mood="ringing"] .hand-wave{animation:miaWave .65s ease-in-out infinite}
+[data-mood="speaking"] .mouth-smile{display:none}
+[data-mood="speaking"] .mouth-talk{display:block;animation:miaTalk .25s ease-in-out infinite alternate}
+[data-mood="speaking"] .char-bounce{animation:miaNod 1.15s ease-in-out infinite}
+[data-mood="speaking"] .brow-l{transform:translateY(-2px) rotate(-3deg)}
+[data-mood="speaking"] .brow-r{transform:translateY(-2px) rotate(3deg)}
+[data-mood="speaking"] .hand-wave{animation:miaWave 1.6s ease-in-out infinite}
+[data-mood="listening"] .char-bounce{transform:translateY(10px) scale(1.06);animation:none}
+[data-mood="listening"] .sp-listen{display:block;animation:sparklePop 1.15s ease-in-out infinite}
+[data-mood="listening"] .brow-l{transform:translateY(-3px) rotate(-5deg)}
+[data-mood="listening"] .brow-r{transform:translateY(-3px) rotate(5deg)}
+[data-mood="listening"] .hand-wave{animation:none;transform:rotate(-8deg)}
+[data-mood="thinking"] .think-bubble{display:block;animation:sparklePop 1.1s ease-in-out infinite}
+[data-mood="thinking"] .char-bounce{animation:miaTilt 1.7s ease-in-out infinite}
+[data-mood="thinking"] .mouth-smile{display:none}
+[data-mood="thinking"] .mouth-talk{display:block;transform:scale(.55);animation:none}
+[data-mood="thinking"] .hand-wave{animation:none}
+[data-mood="celebrating"] .mouth-smile{display:none}
+[data-mood="celebrating"] .mouth-big{display:block;animation:miaCheer .48s ease-in-out infinite alternate}
+[data-mood="celebrating"] .sp-celebrate{display:block;animation:sparklePop .85s ease-in-out infinite}
+[data-mood="celebrating"] .char-bounce{animation:miaBounce .58s ease-in-out infinite}
+[data-mood="celebrating"] .hand-wave{animation:miaWave .42s ease-in-out infinite}
+[data-mood="celebrating"] .eye-r{animation:miaBlinkWink 1.7s ease-in-out infinite}
+[data-mood="celebrating"] .brow-l{transform:translateY(-3px) rotate(-4deg)}
+[data-mood="celebrating"] .brow-r{transform:translateY(-1px) rotate(4deg)}
+
+@keyframes miaIdleBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes miaBlink{0%,91%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes miaBlinkWink{0%,20%,44%,90%,100%{transform:scaleY(1)}26%,40%{transform:scaleY(.1)}70%{transform:scaleY(.08)}}
+@keyframes miaWave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-16deg)}50%{transform:rotate(2deg)}75%{transform:rotate(-12deg)}}
+@keyframes miaBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.02)}}
+@keyframes miaNod{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes miaTilt{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes miaPony{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@keyframes miaTalk{0%{transform:scaleY(.55)}100%{transform:scaleY(1.12)}}
+@keyframes miaCheer{0%{transform:scaleY(.85) scaleX(.96)}100%{transform:scaleY(1.08) scaleX(1.03)}}
+@keyframes sparklePop{0%,100%{transform:scale(.86);opacity:.55}50%{transform:scale(1.12);opacity:1}}
+
+/* ================= 통화 오버레이 ================= */
+.call-overlay{
+  position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;
+  background:
+    radial-gradient(circle at 16% 0%, #EFE9FF 0, transparent 45%),
+    radial-gradient(circle at 92% 100%, #DFF7EF 0, transparent 46%),
+    linear-gradient(170deg,#F6F3FF 0%,#EEF9F6 58%,#FFF8EC 100%);
+  padding:calc(12px + env(safe-area-inset-top)) clamp(12px,3vw,26px) calc(12px + var(--safe-b));
+  overflow:hidden;
+}
+
+/* --- 전화 오는 화면 --- */
+.incoming-screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.incoming-label{
+  background:#fff;border:1.5px solid var(--lav-line);border-radius:999px;padding:8px 18px;
+  font-weight:900;font-size:15px;color:var(--lav-deep);box-shadow:var(--shadow-sm);
+}
+.ring-wrap{position:relative;display:grid;place-items:center;padding:26px}
+.ring{
+  position:absolute;inset:4px;border-radius:50%;border:3px solid var(--lav);opacity:0;pointer-events:none;
+  animation:ringPulse 2.2s ease-out infinite;
+}
+.ring.r2{animation-delay:.72s;border-color:var(--mint)}
+.ring.r3{animation-delay:1.44s;border-color:var(--pink)}
+@keyframes ringPulse{0%{transform:scale(.86);opacity:.65}100%{transform:scale(1.22);opacity:0}}
+.incoming-frame{
+  position:relative;z-index:1;width:clamp(160px,30vh,230px);aspect-ratio:1;border-radius:50%;
+  border:5px solid #fff;overflow:hidden;box-shadow:0 18px 44px rgba(94,84,168,.28);
+  background:radial-gradient(circle at 25% 18%, #FFFFFF 0, transparent 45%),linear-gradient(150deg,#E9E2FF 0%,#DDF5EE 60%,#FFF3DC 100%);
+}
+.caller-name{font-size:clamp(26px,4vw,36px);font-weight:900;letter-spacing:-.5px}
+.caller-sub{font-size:clamp(14px,2vw,17px);font-weight:800;color:var(--ink-soft);max-width:420px;line-height:1.5}
+.incoming-actions{display:flex;align-items:center;gap:34px;margin-top:8px}
+.btn-round{
+  border:none;border-radius:50%;display:grid;place-items:center;color:#fff;
+  box-shadow:0 12px 26px rgba(60,50,140,.24);transition:transform .12s;
+}
+.btn-round:active{transform:scale(.94)}
+.btn-round.decline{width:64px;height:64px;font-size:24px;font-weight:900;background:linear-gradient(135deg,#FF8FA8,#E2577F)}
+.btn-round.accept{width:82px;height:82px;font-size:34px;background:linear-gradient(135deg,#4BD6A8,#1F9A7B);animation:acceptPulse 1.5s ease-in-out infinite}
+@keyframes acceptPulse{0%,100%{box-shadow:0 12px 26px rgba(31,154,123,.32),0 0 0 0 rgba(63,199,162,.45)}50%{box-shadow:0 12px 26px rgba(31,154,123,.32),0 0 0 14px rgba(63,199,162,0)}}
+.incoming-hint{font-size:13.5px;font-weight:800;color:var(--ink-soft)}
+
+/* --- 통화 중 화면 --- */
+.active-screen{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.call-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:2px 4px}
+.call-status{display:flex;align-items:center;gap:6px;font-weight:900;font-size:14px;color:var(--ink-soft);white-space:nowrap}
+.call-status .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(63,199,162,.22)}
+.call-status span.time{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:900;margin-left:2px}
+.progress-dots{display:flex;align-items:center;gap:6px;flex:1;justify-content:center;min-width:0}
+.pdot{width:10px;height:10px;border-radius:999px;background:var(--lav-line);transition:all .2s}
+.pdot.done{background:var(--gold)}
+.pdot.cur{width:24px;background:var(--lav)}
+.ai-dot{background:var(--lav-soft);color:var(--lav-deep);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:800}
+.call-mode-tag{font-size:12px;font-weight:800;color:var(--ink-faint);white-space:nowrap}
+
+.call-stage{
+  flex:1;min-height:0;overflow-y:auto;width:100%;max-width:760px;margin:0 auto;
+  display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vh,14px);
+  padding:4px 2px 6px;-webkit-overflow-scrolling:touch;
+}
+
+/* --- 화상 프레임 --- */
+.video-area{width:100%;max-width:680px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.video-frame{
+  position:relative;width:100%;height:clamp(176px,29vh,290px);border-radius:28px;overflow:hidden;
+  border:3px solid #fff;box-shadow:0 16px 40px rgba(94,84,168,.20);
+  background:
+    radial-gradient(circle at 20% 14%, rgba(255,255,255,.96) 0, transparent 42%),
+    radial-gradient(circle at 86% 18%, #FFE9C9 0, transparent 46%),
+    linear-gradient(150deg,#E9E2FF 0%,#DDF5EE 56%,#FFF3DC 100%);
+}
+.video-bg{position:absolute;inset:0;pointer-events:none}
+.vcloud{position:absolute;border-radius:999px;background:rgba(255,255,255,.72)}
+.vcloud.c1{width:34%;height:16%;left:4%;top:56%}
+.vcloud.c2{width:26%;height:13%;right:12%;top:64%;opacity:.7}
+.vstar{position:absolute;font-size:clamp(13px,1.8vw,19px);opacity:.75;animation:floatStar 3.4s ease-in-out infinite}
+.vstar.s1{left:11%;top:22%}
+.vstar.s2{right:22%;top:12%;animation-delay:.9s}
+.vstar.s3{right:7%;top:46%;animation-delay:1.7s}
+@keyframes floatStar{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-7px) rotate(8deg)}}
+.video-frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.5));pointer-events:none}
+.mood-chip{
+  position:absolute;top:11px;left:11px;z-index:5;
+  background:rgba(255,255,255,.88);border-radius:999px;padding:6px 12px;
+  font-size:12.5px;font-weight:800;color:var(--ink-soft);white-space:nowrap;
+  box-shadow:0 3px 10px rgba(90,80,170,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.pip-box{
+  position:absolute;right:12px;bottom:12px;z-index:6;
+  width:clamp(78px,15%,108px);aspect-ratio:3/4;border-radius:18px;border:2.5px solid #fff;
+  background:linear-gradient(160deg,#F7F4FF,#E7F8F3);overflow:hidden;padding:0;
+  box-shadow:0 8px 20px rgba(60,50,140,.26);display:flex;align-items:center;justify-content:center;
+}
+.pip-box.loading{opacity:.6}
+#selfVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);background:#000}
+.pip-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:800;color:var(--ink-soft);text-align:center;line-height:1.25;padding:4px}
+.pip-cam{font-size:21px;line-height:1}
+.pip-lock{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:8.5px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);pointer-events:none}
+.pip-box:not(.on) .pip-lock{color:var(--ink-soft);text-shadow:none}
+.video-tools{display:flex;align-items:center;justify-content:center;gap:8px 12px;flex-wrap:wrap}
+.cam-btn{
+  border:1.5px solid var(--lav-line);background:#fff;color:var(--lav-deep);border-radius:999px;
+  padding:8px 16px;min-height:40px;font-weight:800;font-size:13.5px;box-shadow:0 4px 10px rgba(110,100,200,.08);
+}
+.cam-btn.on{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-deep)}
+.privacy-note{font-size:11.5px;font-weight:700;color:var(--ink-soft)}
+
+/* --- 미아 말풍선 & 버튼 --- */
+.tutor-bubble{
+  width:100%;max-width:680px;background:#fff;border:1.5px solid #fff;border-radius:26px;
+  padding:clamp(12px,2vh,18px) clamp(16px,2.6vw,24px);box-shadow:var(--shadow);text-align:center;
+}
+.tutor-bubble.pop{animation:popIn .22s ease}
+@keyframes popIn{0%{transform:scale(.97);opacity:.7}100%{transform:scale(1);opacity:1}}
+.tutor-en{font-size:clamp(20px,3vw,30px);font-weight:800;line-height:1.32;letter-spacing:-.2px;word-break:keep-all}
+.tutor-ko{margin-top:7px;font-size:clamp(14px,1.9vw,17px);font-weight:700;color:var(--ink-soft);word-break:keep-all}
+.action-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.pill-btn{
+  border:1.5px solid var(--lav-line);background:#fff;border-radius:999px;padding:9px 17px;min-height:44px;
+  font-weight:800;font-size:clamp(13.5px,1.7vw,15px);color:var(--lav-deep);
+  box-shadow:0 4px 12px rgba(110,100,200,.08);white-space:nowrap;
+}
+.pill-btn.on{background:var(--lav);border-color:var(--lav);color:#fff}
+
+/* --- 힌트 --- */
+.hint-area{width:100%;max-width:660px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.hint-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.hint-tab{
+  border:1.5px dashed var(--lav-line);background:rgba(255,255,255,.75);border-radius:999px;
+  padding:8px 15px;min-height:42px;font-weight:800;font-size:clamp(13px,1.7vw,14.5px);color:var(--ink-soft);
+}
+.hint-tab.on{background:var(--lav-soft);border-style:solid;border-color:var(--lav);color:var(--lav-deep)}
+.hint-tab:disabled{opacity:.4}
+.hint-panel{
+  width:100%;background:#FFFDF7;border:1.5px solid var(--cream-line);border-radius:20px;
+  padding:12px 14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 16px rgba(160,130,60,.08);
+}
+.hint-words{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.word-chip{
+  background:var(--mint-soft);color:var(--mint-deep);border:1.5px solid var(--mint-line);
+  border-radius:999px;padding:6px 14px;font-size:clamp(15px,2vw,17px);font-weight:800;
+}
+.hint-starter{
+  text-align:center;font-weight:800;font-size:clamp(16px,2.2vw,20px);color:var(--ink);
+  background:#fff;border:1.5px dashed var(--cream-line);border-radius:14px;padding:9px 14px;
+}
+.reply-chips{display:flex;flex-direction:column;gap:8px}
+.reply-chip{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;text-align:left;
+  border:1.5px solid var(--lav-line);background:#fff;border-radius:16px;
+  padding:10px 15px;min-height:52px;font-size:clamp(15.5px,2vw,18px);font-weight:800;color:var(--ink);
+  transition:transform .1s,border-color .12s,background .12s;
+}
+.reply-chip::before{content:"🔊";font-size:15px;flex:0 0 auto}
+.reply-chip:active{transform:scale(.985)}
+.reply-chip.selected{border-color:var(--lav);background:var(--lav-soft);box-shadow:0 0 0 3px rgba(139,124,246,.18)}
+.chip-ko{display:none;font-size:13px;font-weight:700;color:var(--ink-soft)}
+.reply-chips.show-ko .chip-ko{display:inline}
+.fallback-btn{
+  align-self:center;border:1.5px solid var(--mint-line);background:var(--mint-soft);color:var(--mint-deep);
+  border-radius:999px;padding:11px 22px;min-height:48px;font-weight:900;font-size:15.5px;
+}
+
+/* --- 마이크 --- */
+.mic-zone{width:100%;max-width:660px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.nudge{
+  background:#FFF6E0;border:1.5px solid var(--gold-line);color:#7A5600;padding:9px 16px;border-radius:16px;
+  font-weight:800;font-size:clamp(13.5px,1.8vw,15px);text-align:center;line-height:1.45;
+}
+.nudge.pop{animation:popIn .22s ease}
+.listen-status{font-size:clamp(13px,1.7vw,14.5px);font-weight:800;color:var(--ink-soft);text-align:center;line-height:1.4}
+.transcript{
+  width:100%;background:#fff;border:1.5px solid var(--lav-line);border-radius:16px;
+  padding:9px 16px;font-size:clamp(15px,2vw,17.5px);font-weight:800;color:var(--ink);text-align:center;
+  min-height:42px;line-height:1.4;word-break:break-word;
+}
+.mic-row{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.mic-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;
+  padding:13px 30px;min-height:60px;font-size:19px;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,#FF8FB0,#8B7CF6);box-shadow:0 10px 24px rgba(150,110,230,.32);
+  transition:transform .12s;
+}
+.mic-btn:active{transform:scale(.96)}
+.mic-btn:disabled{opacity:.45}
+.mic-btn.listening{background:linear-gradient(135deg,#FF6B8F,#E2577F);animation:micPulse 1.15s ease-in-out infinite}
+@keyframes micPulse{0%,100%{box-shadow:0 10px 24px rgba(226,87,127,.34),0 0 0 0 rgba(255,107,143,.45)}50%{box-shadow:0 10px 24px rgba(226,87,127,.34),0 0 0 14px rgba(255,107,143,0)}}
+.mic-btn .mic-icon{font-size:21px}
+.done-btn{
+  border:none;border-radius:999px;padding:12px 22px;min-height:56px;font-size:17px;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,#3FC7A2,#1F9A7B);box-shadow:0 8px 20px rgba(31,154,123,.28);
+}
+.ai-text-row{display:flex;gap:8px;width:100%;max-width:520px}
+.ai-text-row input{
+  flex:1;min-width:0;min-height:46px;border-radius:14px;border:1.5px solid var(--lav-line);
+  padding:8px 14px;font-size:16px;font-family:inherit;font-weight:700;color:var(--ink);background:#fff;
+}
+.ai-text-row button{
+  border:none;border-radius:14px;padding:10px 16px;min-height:46px;font-weight:900;font-size:14.5px;
+  color:#fff;background:linear-gradient(135deg,#8B7CF6,#5A49D6);
+}
+
+/* --- 반응 & 다음 --- */
+.feedback{
+  width:100%;max-width:660px;background:#fff;border:1.5px solid var(--gold-line);border-radius:24px;
+  padding:12px 18px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
+  box-shadow:var(--shadow);
+}
+.fb-stars{display:flex;gap:5px;font-size:32px;line-height:1}
+.fb-stars .star{color:#E2DCF7}
+.fb-stars .star.on{color:var(--gold);animation:starPop .38s ease both}
+.fb-stars .star.on:nth-child(2){animation-delay:.12s}
+.fb-stars .star.on:nth-child(3){animation-delay:.24s}
+@keyframes starPop{0%{transform:scale(.4) rotate(-18deg)}60%{transform:scale(1.28) rotate(6deg)}100%{transform:scale(1) rotate(0)}}
+.fb-msg{font-weight:800;font-size:clamp(14.5px,1.9vw,16.5px);color:var(--ink);line-height:1.4}
+.next-btn{
+  border:none;border-radius:999px;padding:12px 34px;min-height:52px;font-size:18px;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,#8B7CF6,#5A49D6);box-shadow:0 8px 20px rgba(90,73,214,.28);margin-top:2px;
+}
+.typing{
+  display:flex;align-items:center;justify-content:center;gap:5px;font-weight:800;font-size:14px;color:var(--ink-soft);
+  background:#fff;border-radius:999px;padding:9px 18px;box-shadow:var(--shadow-sm);
+}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--lav);display:inline-block;animation:typingDot .9s ease-in-out infinite}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes typingDot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+
+.call-bottom{flex:0 0 auto;display:flex;justify-content:center;padding-top:2px}
+.hangup-btn{
+  border:1.5px solid var(--pink-line);background:#fff;color:var(--pink-deep);border-radius:999px;
+  padding:10px 26px;min-height:46px;font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(226,87,127,.12);
+}
+.active-screen[data-phase="reacting"] .hint-area,
+.active-screen[data-phase="reacting"] .mic-zone{display:none}
+.active-screen[data-phase="thinking"] .mic-row,
+.active-screen[data-phase="thinking"] .ai-text-row{opacity:.4;pointer-events:none}
+.active-screen[data-phase="thinking"] .hint-area{pointer-events:none;opacity:.5}
+
+/* ================= 요약 시트 ================= */
+.sheet-overlay{
+  position:fixed;inset:0;z-index:70;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:rgba(43,40,96,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  padding:calc(14px + env(safe-area-inset-top)) 12px calc(20px + var(--safe-b));
+  display:flex;align-items:flex-start;justify-content:center;
+}
+.summary-card{
+  position:relative;width:100%;max-width:760px;margin:0 auto;
+  background:linear-gradient(170deg,#FFFFFF,#FFFBF2);border-radius:30px;
+  padding:clamp(18px,3.2vw,32px);box-shadow:0 24px 60px rgba(60,50,140,.28);overflow:hidden;
+}
+.confetti-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.confetti{position:absolute;top:-30px;animation:confettiFall linear forwards;will-change:transform}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:0}8%{opacity:1}100%{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+.summary-head{text-align:center;position:relative;z-index:1}
+.summary-burst{font-size:clamp(42px,6vw,58px);line-height:1;animation:starPop .5s ease both}
+.summary-head h2{margin:6px 0 0;font-size:clamp(22px,3.2vw,30px);font-weight:900;letter-spacing:-.5px;line-height:1.25}
+.summary-sub{margin:6px 0 0;font-size:clamp(13.5px,1.8vw,15.5px);font-weight:800;color:var(--ink-soft)}
+.summary-stars{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ss-box{
+  background:#fff;border:1.5px solid var(--lav-line);border-radius:16px;padding:8px 16px;min-width:126px;
+  display:flex;flex-direction:column;gap:2px;box-shadow:0 4px 12px rgba(94,84,168,.08);
+}
+.ss-box span{font-size:11.5px;font-weight:800;color:var(--ink-faint)}
+.ss-box b{font-size:18px;font-weight:900;color:var(--lav-deep)}
+.ai-message{
+  margin:12px auto 0;max-width:560px;background:var(--lav-soft);border:1.5px solid var(--lav-line);
+  border-radius:16px;padding:10px 16px;font-size:14.5px;font-weight:800;color:var(--lav-deep);line-height:1.5;
+}
+.sum-section{margin-top:18px;position:relative;z-index:1}
+.sum-section h3{margin:0 0 8px;font-size:clamp(16.5px,2.2vw,19px);font-weight:900;letter-spacing:-.3px;display:flex;align-items:center;gap:6px}
+.notes-perfect{
+  background:var(--mint-soft);border:1.5px solid var(--mint-line);border-radius:16px;padding:12px 15px;
+  font-weight:800;font-size:14.5px;color:var(--mint-deep);text-align:center;line-height:1.5;
+}
+.note-item{
+  background:#fff;border:1.5px solid var(--lav-line);border-radius:18px;padding:11px 14px;
+  display:flex;flex-direction:column;gap:5px;margin-top:8px;
+}
+.note-row{font-size:clamp(14px,1.8vw,15.5px);font-weight:700;line-height:1.45;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.note-tag{font-size:12px;font-weight:900;white-space:nowrap}
+.note-row.said .note-tag{color:var(--ink-faint)}
+.note-row.better .note-tag{color:var(--lav-deep)}
+.note-row.better .note-text{color:var(--lav-deep);font-weight:900}
+.note-tip{font-size:13px;font-weight:700;color:var(--ink-soft);line-height:1.45}
+.note-listen{
+  align-self:flex-start;border:1.5px solid var(--lav-line);background:var(--lav-soft);color:var(--lav-deep);
+  border-radius:999px;padding:7px 14px;min-height:40px;font-weight:800;font-size:13.5px;margin-top:2px;
+}
+
+.must-card{
+  margin-top:20px;position:relative;z-index:1;
+  background:linear-gradient(135deg,#FFF6D8,#FFF0E4 60%,#F2ECFF);
+  border:2px solid var(--gold-line);border-radius:24px;padding:16px 20px 18px;text-align:center;
+  box-shadow:0 10px 26px rgba(200,150,40,.14);
+}
+.must-label{font-weight:900;font-size:clamp(15px,2vw,17px);color:#8A5B00;display:inline-block;background:#fff;border-radius:999px;padding:5px 14px;border:1.5px solid var(--gold-line)}
+.must-en{font-size:clamp(22px,3.3vw,32px);font-weight:900;color:var(--ink);margin-top:8px;line-height:1.25;word-break:keep-all}
+.must-ko{font-size:clamp(15.5px,2vw,18px);font-weight:800;color:var(--ink-soft);margin-top:4px}
+.must-tip{font-size:13.5px;font-weight:700;color:#7A5600;margin-top:7px;line-height:1.55;max-width:560px;margin-left:auto;margin-right:auto}
+.must-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.must-actions button{
+  border:1.5px solid var(--gold-line);background:#fff;color:#8A5B00;border-radius:999px;
+  padding:10px 17px;min-height:46px;font-weight:800;font-size:14px;white-space:nowrap;
+}
+.must-actions button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.summary-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:1}
+.btn-primary{
+  border:none;border-radius:999px;padding:13px 30px;min-height:54px;font-size:17px;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,#8B7CF6,#5A49D6);box-shadow:0 8px 20px rgba(90,73,214,.28);
+}
+.btn-ghost{
+  border:1.5px solid var(--lav-line);border-radius:999px;padding:12px 26px;min-height:52px;
+  font-size:16px;font-weight:800;color:var(--lav-deep);background:#fff;
+}
+.summary-footnote{margin:14px 0 0;font-size:11.5px;font-weight:700;color:var(--ink-faint);text-align:center;line-height:1.55;position:relative;z-index:1}
+.summary-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:46px 10px;text-align:center}
+.summary-loading .spin{font-size:52px;animation:miaBounce .9s ease-in-out infinite}
+.summary-loading p{margin:0;font-weight:800;font-size:15.5px;color:var(--ink-soft)}
+
+/* ================= 모달 ================= */
+.modal-overlay{
+  position:fixed;inset:0;z-index:80;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;
+  background:rgba(43,40,96,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  padding:calc(16px + env(safe-area-inset-top)) 12px calc(20px + var(--safe-b));
+}
+.modal-card{
+  width:min(600px,100%);background:#fff;border-radius:26px;padding:20px 22px 22px;margin:auto;
+  box-shadow:0 24px 60px rgba(60,50,140,.28);
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.modal-head h3{margin:0;font-size:20px;font-weight:900;letter-spacing:-.3px}
+.modal-x{
+  width:40px;height:40px;border-radius:50%;border:1.5px solid var(--lav-line);background:#fff;
+  color:var(--ink-soft);font-size:16px;font-weight:900;display:grid;place-items:center;flex:0 0 auto;
+}
+.modal-desc{margin:0 0 12px;font-size:13px;font-weight:700;color:var(--ink-soft);line-height:1.55}
+.field{margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.field label,.field .label{font-size:13.5px;font-weight:900;color:var(--ink)}
+.field input[type="password"],.field input[type="text"],.field select{
+  width:100%;min-height:46px;border-radius:14px;border:1.5px solid var(--lav-line);padding:8px 12px;
+  font-size:15px;font-family:inherit;font-weight:700;color:var(--ink);background:#FCFBFF;
+}
+.field input[type="range"]{width:100%;accent-color:var(--lav);height:32px}
+.help{margin:2px 0 0;font-size:12px;font-weight:700;color:var(--ink-soft);line-height:1.55}
+.switch-row{
+  display:flex;align-items:center;gap:10px;margin-top:14px;background:#F8F6FF;border:1.5px solid var(--lav-line);
+  border-radius:16px;padding:10px 14px;font-size:14.5px;font-weight:800;cursor:pointer;
+}
+.switch-row input{width:20px;height:20px;accent-color:var(--lav);flex:0 0 auto}
+.voice-box{border:1.5px solid var(--lav-line);border-radius:18px;padding:12px 14px;margin-top:14px;background:#FBFAFF}
+.voice-box h4{margin:0 0 4px;font-size:14.5px;font-weight:900}
+.voice-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.voice-row b{color:var(--lav-deep);font-variant-numeric:tabular-nums}
+.preview-btn{
+  align-self:flex-start;border:1.5px solid var(--lav-line);background:var(--lav-soft);color:var(--lav-deep);
+  border-radius:999px;padding:9px 18px;min-height:44px;font-weight:800;font-size:14px;
+}
+.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.modal-actions .save-btn{
+  border:none;border-radius:999px;padding:11px 26px;min-height:48px;font-weight:900;font-size:15.5px;color:#fff;
+  background:linear-gradient(135deg,#8B7CF6,#5A49D6);box-shadow:0 8px 18px rgba(90,73,214,.24);
+}
+.modal-actions .reset-btn{
+  border:1.5px solid var(--pink-line);background:#fff;color:var(--pink-deep);border-radius:999px;
+  padding:10px 18px;min-height:46px;font-weight:800;font-size:13.5px;margin-left:auto;
+}
+.phrase-list{display:flex;flex-direction:column;gap:10px}
+.phrase-item{background:#F9F7FF;border:1.5px solid var(--lav-line);border-radius:18px;padding:12px 14px}
+.phrase-top{display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.phrase-emoji{font-size:17px}
+.phrase-title{font-size:12.5px;font-weight:800;color:var(--ink-soft)}
+.phrase-en{font-size:18px;font-weight:900;color:var(--ink);line-height:1.3}
+.phrase-ko{font-size:14.5px;font-weight:800;color:var(--lav-deep);margin-top:2px}
+.phrase-tip{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-top:4px;line-height:1.5}
+.phrase-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.mini-btn{
+  border:1.5px solid var(--lav-line);background:#fff;color:var(--lav-deep);border-radius:999px;
+  padding:7px 13px;min-height:40px;font-weight:800;font-size:13px;
+}
+.mini-btn.danger{border-color:var(--pink-line);color:var(--pink-deep)}
+.empty{
+  background:#F8F6FF;border:1.5px dashed var(--lav-line);border-radius:18px;padding:26px 16px;
+  text-align:center;font-size:14px;font-weight:800;color:var(--ink-soft);line-height:1.6;
+}
+
+/* ================= 토스트 ================= */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  z-index:95;background:var(--ink);color:#fff;border-radius:999px;padding:11px 22px;
+  font-size:14px;font-weight:800;box-shadow:0 12px 30px rgba(30,25,80,.32);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:560px){
+  .hero-char{width:88px}
+  .video-frame{height:clamp(160px,26vh,230px)}
+  .pip-box{width:72px}
+  .privacy-note{font-size:10.5px}
+  .incoming-actions{gap:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .char-bounce,.char-eye,.ponytail,.hand-wave,.vstar,.btn-round.accept,.confetti{animation:none !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="home">
+  <header class="appbar">
+    <div class="brand">
+      <div class="brand-icon">📹</div>
+      <div class="brand-text">
+        <h1>지아의 영어 전화</h1>
+        <p>미아랑 화상으로 영어 수다 📹💬</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="star-pill" title="모은 별">⭐ <b id="totalStars">0</b></div>
+      <button type="button" class="pill-action" id="btnPhrasebook">📒 내 표현장 <span class="count" id="phraseCount">0</span></button>
+      <button type="button" class="pill-action" id="btnSettings">⚙️ 설정</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h2>미아의 화상 전화가 와요! 📹</h2>
+      <p>미아는 다른 나라에 사는 8살 영어 친구! 전화를 받으면 미아가 먼저 말을 걸어요. 귀 기울이고, 천천히 용기 내서 대답해 봐!</p>
+      <div class="hero-stats">
+        <span class="hero-stat">완료한 통화 <b id="completedCalls">0</b>번</span>
+        <span class="hero-stat">모은 별 <b id="heroStars">0</b>개</span>
+        <span class="hero-stat">외운 한마디 <b id="heroPhrases">0</b>개</span>
+      </div>
+    </div>
+    <div class="hero-char" id="heroFrame" data-mood="idle">
+      <div class="char-scene" id="heroChar"></div>
+    </div>
+  </section>
+
+  <main class="scenario-grid" id="scenarioGrid"></main>
+
+  <section class="ai-card" id="aiCard"></section>
+
+  <p class="foot-note">🎧 미아 목소리는 이 기기의 기본 웹 음성(Web Speech API)을 또래 여자아이 톤으로 높여 쓰는 거예요.<br>마이크·카메라 권한을 허용하면 지아의 말과 얼굴이 더 생생하게 보여요. 카메라 영상은 기기 밖으로 나가지 않아요.</p>
+</div>
+
+<!-- ================= 통화 오버레이 ================= -->
+<div class="call-overlay" id="callOverlay" hidden>
+  <!-- 전화 오는 화면 -->
+  <div class="incoming-screen" id="incomingScreen">
+    <div class="incoming-label" id="incomingLabel">📹 화상 전화가 왔어요!</div>
+    <div class="ring-wrap">
+      <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+      <div class="incoming-frame" id="incomingFrame" data-mood="ringing">
+        <div class="char-scene" id="incomingChar"></div>
+      </div>
+    </div>
+    <div class="caller-name">미아 Mia</div>
+    <div class="caller-sub" id="incomingSub">지아야, 영어 수다 떨자! 📹</div>
+    <div class="incoming-actions">
+      <button type="button" class="btn-round decline" id="btnDecline" aria-label="전화 거절">✕</button>
+      <button type="button" class="btn-round accept" id="btnAccept" aria-label="전화 받기">📞</button>
+    </div>
+    <div class="incoming-hint">초록색 버튼을 눌러 전화를 받아!</div>
+  </div>
+
+  <!-- 통화 중 화면 -->
+  <div class="active-screen" id="activeScreen" data-phase="waiting" hidden>
+    <div class="call-top">
+      <div class="call-status"><span class="dot"></span> 통화 중 <span class="time" id="callTimer">00:00</span></div>
+      <div class="progress-dots" id="progressDots"></div>
+      <div class="call-mode-tag" id="callModeTag"></div>
+    </div>
+
+    <div class="call-stage" id="callStage">
+      <div class="video-area">
+        <div class="video-frame" id="videoFrame" data-mood="idle">
+          <div class="video-bg">
+            <span class="vcloud c1"></span><span class="vcloud c2"></span>
+            <span class="vstar s1">✨</span><span class="vstar s2">⭐</span><span class="vstar s3">💫</span>
+          </div>
+          <div class="mood-chip" id="moodChip">🎧 통화 연결됨</div>
+          <div class="char-scene" id="videoChar"></div>
+          <button type="button" class="pip-box" id="pipBox" aria-label="내 카메라 켜기 또는 끄기">
+            <video id="selfVideo" autoplay playsinline muted hidden></video>
+            <div class="pip-placeholder" id="pipPlaceholder"><span class="pip-cam">📷</span><span>내 카메라</span></div>
+            <span class="pip-lock">🔒 나만 보기</span>
+          </button>
+        </div>
+        <div class="video-tools">
+          <button type="button" class="cam-btn" id="btnCam">📷 내 카메라 켜기 · 화상 통화</button>
+          <span class="privacy-note">🔒 내 카메라 화면은 이 기기에서만 보여요 · 저장·전송 안 함</span>
+        </div>
+      </div>
+
+      <div class="tutor-bubble" id="tutorBubble">
+        <div class="tutor-en" id="tutorEn">…</div>
+        <div class="tutor-ko" id="tutorKo" hidden></div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="pill-btn" id="btnReplay">🔊 다시 듣기</button>
+        <button type="button" class="pill-btn" id="btnSlow">🐢 느리게</button>
+        <button type="button" class="pill-btn" id="btnMeaning" aria-pressed="false">💡 뜻 보기</button>
+      </div>
+
+      <div class="hint-area" id="hintArea">
+        <div class="hint-tabs">
+          <button type="button" class="hint-tab" id="btnHintWords">🔤 단어 힌트</button>
+          <button type="button" class="hint-tab" id="btnHintStarter">✍️ 문장 시작</button>
+          <button type="button" class="hint-tab" id="btnHintExample">💬 예시 답</button>
+        </div>
+        <div class="hint-panel" id="hintPanel" hidden>
+          <div class="hint-words" id="hintWords" hidden></div>
+          <div class="hint-starter" id="hintStarter" hidden></div>
+          <div class="reply-chips" id="replyChips" hidden></div>
+          <button type="button" class="fallback-btn" id="btnFallback" hidden>🙋 따라 말했어요! 다음 →</button>
+        </div>
+      </div>
+
+      <div class="mic-zone" id="micZone">
+        <div class="nudge" id="nudge" hidden></div>
+        <div class="listen-status" id="listenStatus">🎤 버튼을 누르고 영어로 대답해 봐!</div>
+        <div class="transcript" id="transcript" hidden></div>
+        <div class="mic-row">
+          <button type="button" class="mic-btn" id="btnMic"><span class="mic-icon">🎤</span><span id="micLabel">말하기</span></button>
+          <button type="button" class="done-btn" id="btnDone" hidden>✅ 다 말했어요!</button>
+        </div>
+        <div class="ai-text-row" id="aiTextRow" hidden>
+          <input type="text" id="aiTextInput" placeholder="영어로 적어도 돼요!" autocomplete="off" autocapitalize="off" autocorrect="off" inputmode="text">
+          <button type="button" id="btnAiSend">보내기</button>
+        </div>
+        <div class="typing" id="aiTyping" hidden><span></span><span></span><span></span> 미아가 생각 중…</div>
+      </div>
+
+      <div class="feedback" id="feedback" hidden>
+        <div class="fb-stars" id="fbStars"></div>
+        <div class="fb-msg" id="fbMsg"></div>
+        <button type="button" class="next-btn" id="btnNext">다음 →</button>
+      </div>
+    </div>
+
+    <div class="call-bottom">
+      <button type="button" class="hangup-btn" id="btnHangup">📞 통화 종료</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 통화 요약 ================= -->
+<div class="sheet-overlay" id="summaryOverlay" hidden>
+  <div class="summary-card" id="summaryCard">
+    <div class="confetti-layer" id="confettiLayer"></div>
+
+    <div class="summary-loading" id="summaryLoading" hidden>
+      <div class="spin">🐶</div>
+      <p>미아가 오늘 대화를 정리하고 있어… 💭</p>
+    </div>
+
+    <div id="summaryContent">
+      <div class="summary-head">
+        <div class="summary-burst" id="summaryEmoji">🎉</div>
+        <h2 id="summaryTitle">통화 완료!</h2>
+        <p class="summary-sub" id="summarySub"></p>
+        <div class="summary-stars">
+          <div class="ss-box"><span>이번 통화</span><b id="sumStars">⭐ 0</b></div>
+          <div class="ss-box"><span>총 모은 별</span><b id="sumTotal">⭐ 0</b></div>
+        </div>
+        <p class="ai-message" id="sumAiMessage" hidden></p>
+      </div>
+
+      <section class="sum-section">
+        <h3>💡 오늘 이렇게 말하면 더 자연스러워!</h3>
+        <div id="notesList"></div>
+      </section>
+
+      <section class="must-card">
+        <div class="must-label">🌟 오늘 꼭 외울 한마디</div>
+        <div class="must-en" id="mustEn"></div>
+        <div class="must-ko" id="mustKo"></div>
+        <div class="must-tip" id="mustTip"></div>
+        <div class="must-actions">
+          <button type="button" id="mustListen">🔊 듣기</button>
+          <button type="button" id="mustSlow">🐢 느리게</button>
+          <button type="button" id="mustSave">외웠어요! ⭐</button>
+        </div>
+      </section>
+
+      <div class="summary-actions">
+        <button type="button" class="btn-primary" id="btnAgain">🔁 한 번 더 전화하기</button>
+        <button type="button" class="btn-ghost" id="btnHome">🏠 홈으로</button>
+      </div>
+      <p class="summary-footnote">🎧 미아 목소리는 이 기기의 기본 웹 음성(Web Speech API)에 또래 여자아이 톤을 입힌 거예요. 기기·브라우저마다 목소리가 달라요.<br>🔒 내 카메라 영상은 기기 안에서만 보이고 어디에도 저장·전송되지 않아요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 설정 모달 ================= -->
+<div class="modal-overlay" id="settingsModal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>⚙️ 설정</h3>
+      <button type="button" class="modal-x" data-close="settingsModal" aria-label="닫기">✕</button>
+    </div>
+
+    <label class="switch-row"><input type="checkbox" id="setSound"> 🔔 벨소리·효과음 켜기</label>
+
+    <div class="voice-box">
+      <h4>🗣️ 미아 목소리 조절</h4>
+      <p class="help">지아의 아이패드에서 제일 귀여운 또래 여자아이 목소리를 골라 줘! 기기의 기본 웹 음성(Web Speech API)을 높이 조절해서 미아 톤으로 쓰는 거야.</p>
+      <div class="field">
+        <label for="setVoice">목소리 선택 (en-US)</label>
+        <select id="setVoice"><option value="">자동 추천 (또래 여자아이 톤)</option></select>
+      </div>
+      <div class="field">
+        <div class="voice-row"><label for="setPitch">🎚️ 목소리 높이(또래 톤)</label><b id="pitchVal">1.28</b></div>
+        <input type="range" id="setPitch" min="1.0" max="1.45" step="0.01" value="1.28">
+        <p class="help">1.0에 가까우면 차분한 어른 목소리, 1.28~1.4면 발랄한 또래 여자아이 느낌이야.</p>
+      </div>
+      <button type="button" class="preview-btn" id="btnVoicePreview">🔊 미리 듣기</button>
+    </div>
+
+    <div class="field">
+      <label for="setKey">🤖 Gemini API 키 (선택 · AI 자유대화용)</label>
+      <input type="password" id="setKey" placeholder="AIza..." autocomplete="off" spellcheck="false">
+      <p class="help">키는 이 기기의 브라우저(localStorage)에만 저장돼. AI 자유대화를 켰을 때만 Google Gemini로 전송되고, 앱 코드에는 절대 들어가지 않아. 비워 두면 기본 통화는 키 없이도 바로 돼!</p>
+    </div>
+    <label class="switch-row"><input type="checkbox" id="setAiOn"> 🤖 AI 자유대화 켜기 (키가 있을 때만)</label>
+
+    <div class="modal-actions">
+      <button type="button" class="save-btn" id="setSave">저장</button>
+      <button type="button" class="reset-btn" id="setReset">학습 기록 지우기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 내 영어 표현장 모달 ================= -->
+<div class="modal-overlay" id="phraseModal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>📒 내 영어 표현장</h3>
+      <button type="button" class="modal-x" data-close="phraseModal" aria-label="닫기">✕</button>
+    </div>
+    <p class="modal-desc">통화 끝에 외운 ‘오늘 꼭 외울 한마디’가 여기에 차곡차곡 모여요! 다시 들으며 복습해 봐 🎧</p>
+    <div class="phrase-list" id="phraseList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     유틸
+  ============================================================ */
+  function $(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c];
+    });
+  }
+  function norm(s){
+    return String(s || "").toLowerCase()
+      .replace(/[\u2019']/g, "")
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+  function lev(a, b){
+    var m = a.length, n = b.length;
+    if(!m) return n; if(!n) return m;
+    var prev = new Array(n + 1), cur = new Array(n + 1), i, j;
+    for(j = 0; j <= n; j++) prev[j] = j;
+    for(i = 1; i <= m; i++){
+      cur[0] = i;
+      for(j = 1; j <= n; j++){
+        var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      }
+      var tmp = prev; prev = cur; cur = tmp;
+    }
+    return prev[n];
+  }
+  function similarity(a, b){
+    if(!a || !b) return 0;
+    if(a === b) return 1;
+    var aw = a.split(" "), bw = b.split(" ");
+    var matched = 0;
+    for(var i = 0; i < bw.length; i++){
+      var w = bw[i];
+      for(var k = 0; k < aw.length; k++){
+        var x = aw[k];
+        if(x === w || (w.length >= 4 && Math.abs(x.length - w.length) <= 1 && lev(x, w) <= 1)){ matched++; break; }
+      }
+    }
+    var cov = matched / bw.length;
+    var cs = 1 - lev(a, b) / Math.max(a.length, b.length);
+    return Math.max(cs * 0.9, cov * 0.92, cs * 0.5 + cov * 0.5);
+  }
+  function cap(s){
+    s = String(s || "").trim();
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  }
+
+  /* ============================================================
+     저장소 (모든 키는 jia_speak_ 접두사)
+  ============================================================ */
+  var LS = "jia_speak_";
+  var state = {
+    totalStars: 0, completed: {}, completedCalls: 0, phrases: [],
+    geminiKey: "", aiOn: false, soundOn: true,
+    voiceName: "", voicePitch: 1.28
+  };
+  function lsGet(k, d){ try{ var v = localStorage.getItem(LS + k); return v === null ? d : v; }catch(e){ return d; } }
+  function lsSet(k, v){ try{ localStorage.setItem(LS + k, v); }catch(e){} }
+  function loadState(){
+    state.totalStars = parseInt(lsGet("total_stars", "0"), 10) || 0;
+    try{ state.completed = JSON.parse(lsGet("completed", "{}")) || {}; }catch(e){ state.completed = {}; }
+    state.completedCalls = parseInt(lsGet("completed_calls", "0"), 10) || 0;
+    try{ state.phrases = JSON.parse(lsGet("phrases", "[]")) || []; }catch(e){ state.phrases = []; }
+    state.geminiKey = lsGet("gemini_key", "");
+    state.aiOn = lsGet("ai_on", "0") === "1";
+    state.soundOn = lsGet("sound_on", "1") !== "0";
+    state.voiceName = lsGet("voice_name", "");
+    var p = parseFloat(lsGet("voice_pitch", "1.28"));
+    state.voicePitch = isNaN(p) ? 1.28 : Math.max(1.0, Math.min(1.45, p));
+  }
+  function persistStars(){ lsSet("total_stars", String(state.totalStars)); }
+  function addStars(n){
+    state.totalStars += n;
+    persistStars();
+    var el = $("totalStars"); if(el) el.textContent = state.totalStars;
+    var hs = $("heroStars"); if(hs) hs.textContent = state.totalStars;
+  }
+  function isPhraseSaved(id){ return state.phrases.some(function(p){ return p.id === id; }); }
+  function addPhrase(item){ if(isPhraseSaved(item.id)) return; state.phrases.push(item); lsSet("phrases", JSON.stringify(state.phrases)); }
+  function removePhrase(id){ state.phrases = state.phrases.filter(function(p){ return p.id !== id; }); lsSet("phrases", JSON.stringify(state.phrases)); }
+
+  /* ============================================================
+     미아 캐릭터 SVG (오리지널 소녀 캐릭터)
+  ============================================================ */
+  var CHAR_SVG = [
+    '<svg class="mia-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">',
+    '<defs>',
+    '<linearGradient id="miaShirt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9C8CFA"/><stop offset="1" stop-color="#6F5FE8"/></linearGradient>',
+    '<linearGradient id="miaHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E5D46"/><stop offset="1" stop-color="#6A4133"/></linearGradient>',
+    '</defs>',
+    '<g class="char-bounce">',
+    '<g class="ponytail">',
+    '<path d="M162,84 C196,78 210,108 202,136 C196,158 176,168 162,156 C178,140 182,112 158,100 Z" fill="url(#miaHair)"/>',
+    '<circle cx="168" cy="89" r="11" fill="#3FC7A2"/><circle cx="165" cy="86" r="4" fill="#A8F0DF" opacity=".85"/>',
+    '</g>',
+    '<path d="M44,222 C44,180 74,160 110,160 C146,160 176,180 176,222 Z" fill="url(#miaShirt)"/>',
+    '<path d="M94,164 Q110,177 126,164" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".8"/>',
+    '<rect x="97" y="144" width="26" height="24" rx="11" fill="#F7C7A8"/>',
+    '<path d="M52,112 C46,68 74,36 112,36 C150,36 176,68 169,114 C168,136 162,148 152,156 L68,156 C58,148 54,134 52,112 Z" fill="url(#miaHair)"/>',
+    '<path d="M53,98 C51,54 78,27 111,27 C144,27 171,54 169,98" fill="none" stroke="#8B7CF6" stroke-width="10" stroke-linecap="round"/>',
+    '<ellipse cx="57" cy="118" rx="9" ry="11" fill="#FFD2B4"/><ellipse cx="163" cy="118" rx="9" ry="11" fill="#FFD2B4"/>',
+    '<rect x="35" y="86" width="24" height="46" rx="12" fill="#3FC7A2"/><rect x="41" y="95" width="10" height="28" rx="5" fill="#FFFFFF" opacity=".85"/>',
+    '<rect x="161" y="86" width="24" height="46" rx="12" fill="#3FC7A2"/><rect x="169" y="95" width="10" height="28" rx="5" fill="#FFFFFF" opacity=".85"/>',
+    '<ellipse cx="110" cy="114" rx="53" ry="51" fill="#FFE0C6"/>',
+    '<path d="M57,106 C56,64 80,44 110,44 C140,44 164,64 163,106 C152,90 143,82 132,84 C126,70 104,68 88,84 C76,82 65,92 57,106 Z" fill="url(#miaHair)"/>',
+    '<path d="M88,84 C98,72 118,72 130,84" fill="none" stroke="#A8765B" stroke-width="3" stroke-linecap="round" opacity=".7"/>',
+    '<path d="M74,66 l3.4,6.8 7.5,1.1 -5.4,5.3 1.3,7.5 -6.8,-3.6 -6.8,3.6 1.3,-7.5 -5.4,-5.3 7.5,-1.1 z" fill="#FFD34D"/>',
+    '<path class="brow brow-l" d="M77,96 Q88,89 99,95" fill="none" stroke="#6A4133" stroke-width="4" stroke-linecap="round"/>',
+    '<path class="brow brow-r" d="M121,95 Q132,89 143,96" fill="none" stroke="#6A4133" stroke-width="4" stroke-linecap="round"/>',
+    '<g class="char-eye eye-l">',
+    '<ellipse cx="88" cy="116" rx="11" ry="13.5" fill="#FFFFFF"/>',
+    '<circle cx="88" cy="117" r="8.4" fill="#5B4AA0"/><circle cx="88" cy="117" r="4.2" fill="#2E285F"/>',
+    '<circle cx="84.5" cy="112.5" r="3.1" fill="#FFFFFF"/><circle cx="92" cy="121" r="1.6" fill="#FFFFFF" opacity=".85"/>',
+    '<path d="M76,108 Q88,100 100,108" fill="none" stroke="#4A3340" stroke-width="3.6" stroke-linecap="round"/>',
+    '</g>',
+    '<g class="char-eye eye-r">',
+    '<ellipse cx="132" cy="116" rx="11" ry="13.5" fill="#FFFFFF"/>',
+    '<circle cx="132" cy="117" r="8.4" fill="#5B4AA0"/><circle cx="132" cy="117" r="4.2" fill="#2E285F"/>',
+    '<circle cx="128.5" cy="112.5" r="3.1" fill="#FFFFFF"/><circle cx="136" cy="121" r="1.6" fill="#FFFFFF" opacity=".85"/>',
+    '<path d="M120,108 Q132,100 144,108" fill="none" stroke="#4A3340" stroke-width="3.6" stroke-linecap="round"/>',
+    '</g>',
+    '<ellipse cx="71" cy="133" rx="9" ry="5.5" fill="#FF9CB6" opacity=".55"/>',
+    '<ellipse cx="149" cy="133" rx="9" ry="5.5" fill="#FF9CB6" opacity=".55"/>',
+    '<path d="M107,127 Q110,130 113,127" fill="none" stroke="#E5A183" stroke-width="3" stroke-linecap="round"/>',
+    '<path class="mouth mouth-smile" d="M98,138 Q110,148 122,138" fill="none" stroke="#B4555D" stroke-width="4.2" stroke-linecap="round"/>',
+    '<g class="mouth-talk"><ellipse cx="110" cy="141" rx="10.5" ry="8.5" fill="#9E4048"/><ellipse cx="110" cy="145" rx="6" ry="3.6" fill="#FF8FA3"/></g>',
+    '<path class="mouth-big" d="M93,135 Q110,158 127,135 Q110,141 93,135 Z" fill="#9E4048"/>',
+    '<g class="hand-wave">',
+    '<path d="M166,196 C176,188 180,178 180,168" fill="none" stroke="#7C6BEF" stroke-width="14" stroke-linecap="round"/>',
+    '<circle cx="180" cy="160" r="12" fill="#FFE0C6"/>',
+    '<path d="M174,150 Q180,144 186,150" fill="none" stroke="#FFD2B4" stroke-width="5" stroke-linecap="round"/>',
+    '<path d="M188,157 Q196,156 195,163" fill="none" stroke="#FFD2B4" stroke-width="5" stroke-linecap="round"/>',
+    '</g>',
+    '<g class="sparkles sp-listen">',
+    '<path d="M36,58 l3,7 7,1 -5,4.6 1.2,7 -6.2,-3.4 -6.2,3.4 1.2,-7 -5,-4.6 7,-1 z" fill="#FFD34D"/>',
+    '<circle cx="188" cy="48" r="5" fill="#8B7CF6" opacity=".9"/><circle cx="196" cy="66" r="3.4" fill="#3FC7A2" opacity=".9"/>',
+    '</g>',
+    '<g class="sparkles sp-celebrate">',
+    '<path d="M34,52 l3.4,7.6 8.3,1.2 -6,5.8 1.5,8.3 -7.2,-4 -7.2,4 1.5,-8.3 -6,-5.8 8.3,-1.2 z" fill="#FFD34D"/>',
+    '<path d="M186,42 l2.6,5.8 6.3,.9 -4.5,4.4 1.1,6.3 -5.5,-3 -5.5,3 1.1,-6.3 -4.5,-4.4 6.3,-.9 z" fill="#FFD34D"/>',
+    '<circle cx="202" cy="96" r="4.4" fill="#FF8FB0"/><circle cx="22" cy="118" r="4.4" fill="#3FC7A2"/>',
+    '</g>',
+    '<g class="think-bubble">',
+    '<circle cx="180" cy="40" r="17" fill="#FFFFFF" stroke="#DDD6FB" stroke-width="3"/>',
+    '<circle cx="172" cy="40" r="3.2" fill="#8B7CF6"><animate attributeName="cy" values="40;36;40" dur="0.9s" repeatCount="indefinite"/></circle>',
+    '<circle cx="180" cy="40" r="3.2" fill="#8B7CF6"><animate attributeName="cy" values="40;36;40" dur="0.9s" begin="0.15s" repeatCount="indefinite"/></circle>',
+    '<circle cx="188" cy="40" r="3.2" fill="#8B7CF6"><animate attributeName="cy" values="40;36;40" dur="0.9s" begin="0.3s" repeatCount="indefinite"/></circle>',
+    '</g>',
+    '</g>',
+    '</svg>'
+  ].join("");
+
+  /* ============================================================
+     시나리오 데이터 (초2 수준 · 친구 같은 말투)
+  ============================================================ */
+  function rep(en, ko, alts){
+    var arr = [norm(en)];
+    (alts || []).forEach(function(a){ var n = norm(a); if(n && arr.indexOf(n) < 0) arr.push(n); });
+    return { en: en, ko: ko, alts: arr };
+  }
+  var SCENARIOS = [
+    {
+      id: "morning", emoji: "👋", title: "아침 인사 · 기분 말하기", en: "Morning Greeting & Feelings", tint: "#FFF0CC",
+      must: { en: "Have a great day!", ko: "좋은 하루 보내!", tip: "‘Have a great day!’는 헤어질 때 ‘좋은 하루 보내!’라는 뜻이야. ‘하브 어 그레잇 데이’라고 발음해 봐!" },
+      turns: [
+        { tutor: "Hey Jia! Good morning! ☀️ How are you feeling today?", ko: "안녕 지아! 좋은 아침! ☀️ 오늘 기분 어때?",
+          words: ["happy", "good", "sleepy"], starter: "I'm ____ today!",
+          replies: [
+            rep("I'm happy!", "행복해!", ["i am happy", "happy", "im so happy"]),
+            rep("I'm good!", "좋아!", ["i am good", "good", "im great", "i am great"]),
+            rep("I'm a little sleepy.", "조금 졸려!", ["i am a little sleepy", "sleepy", "im sleepy", "a little sleepy"])
+          ],
+          react: "Ooh, nice! I'm super happy to hear your voice! 🥳", reactKo: "우와 좋아! 지아 목소리 들으니까 나 완전 신나! 🥳",
+          nudge: "천천히 생각해도 돼! 😊 ‘happy’ 넣어서 말해 볼까?" },
+        { tutor: "Did you eat breakfast this morning? 🥣", ko: "오늘 아침밥 먹었어? 🥣",
+          words: ["yes", "milk", "bread"], starter: "Yes, I ate ____.",
+          replies: [
+            rep("Yes, I did!", "응, 먹었어!", ["yes i did", "yes", "i did"]),
+            rep("I had milk and bread.", "우유랑 빵 먹었어!", ["i had milk and bread", "milk and bread", "i ate milk and bread", "i had bread"]),
+            rep("No, not yet.", "아니, 아직 안 먹었어.", ["no not yet", "no", "not yet"])
+          ],
+          react: "Ooh, yum! Breakfast is the best, right? 😋", reactKo: "우와 냠냠! 아침밥이 제일 맛있지, 그치? 😋",
+          nudge: "천천히 생각해도 돼! 😊 ‘Yes, I did’ 나 ‘I had milk’로 말해 볼까?" },
+        { tutor: "What's the weather like today? 🌤️", ko: "오늘 날씨 어때? 🌤️",
+          words: ["sunny", "cold", "cloudy"], starter: "It's ____ today!",
+          replies: [
+            rep("It's sunny!", "화창해!", ["it is sunny", "sunny", "its sunny"]),
+            rep("It's cold!", "추워!", ["it is cold", "cold", "its cold"]),
+            rep("It's cloudy.", "흐려.", ["it is cloudy", "cloudy", "its cloudy"])
+          ],
+          react: "Ooh, good to know! I'm gonna dress for that weather! 🧥☀️", reactKo: "오 좋아! 나 그 날씨에 맞게 입을래! 🧥☀️",
+          nudge: "천천히 생각해도 돼! 😊 ‘sunny’, ‘cold’, ‘cloudy’ 중에 하나 넣어 볼까?" },
+        { tutor: "What are you going to do today? 🎒", ko: "오늘 뭐 할 거야? 🎒",
+          words: ["school", "study", "play"], starter: "I'm going to ____.",
+          replies: [
+            rep("I'm going to school.", "학교 가!", ["i am going to school", "going to school", "im going to school", "i go to school"]),
+            rep("I'm going to study.", "공부할 거야!", ["i am going to study", "going to study", "im going to study", "i will study"]),
+            rep("I'm going to play.", "놀 거야!", ["i am going to play", "going to play", "im going to play", "i will play"])
+          ],
+          react: "Whoa, awesome! Sounds like a busy day! 💪", reactKo: "와, 멋지다! 바쁜 하루가 되겠는데? 💪",
+          nudge: "천천히 생각해도 돼! 😊 ‘I'm going to’ 뒤에 ‘school’을 넣어 볼까?" },
+        { tutor: "What time did you wake up? ⏰", ko: "몇 시에 일어났어? ⏰",
+          words: ["seven", "six", "early"], starter: "I woke up at ____.",
+          replies: [
+            rep("I woke up at seven.", "7시에 일어났어!", ["i woke up at seven", "woke up at seven", "at seven", "i woke up at 7"]),
+            rep("I woke up early.", "일찍 일어났어!", ["i woke up early", "woke up early", "early"]),
+            rep("At seven o'clock.", "7시에!", ["at seven oclock", "at seven", "seven oclock"])
+          ],
+          react: "Whoa, so early! You're a morning superstar! 🌟", reactKo: "와, 일찍 일어났네! 지아는 아침 슈퍼스타야! 🌟",
+          nudge: "천천히 생각해도 돼! 😊 ‘I woke up at seven’처럼 시간을 넣어 볼까?" },
+        { tutor: "It was so fun talking to you, Jia! Have a great day! 💖", ko: "지아야, 얘기해서 너무 재밌었어! 좋은 하루 보내! 💖",
+          words: ["thank", "you too", "bye"], starter: "Thank you! ____",
+          replies: [
+            rep("Thank you! You too!", "고마워! 너도 좋은 하루 보내!", ["thank you you too", "thank you", "you too", "thanks you too"]),
+            rep("Bye bye! Have a great day!", "안녕! 좋은 하루 보내!", ["bye bye have a great day", "bye bye", "have a great day", "bye"]),
+            rep("Thanks, see you later!", "고마워, 나중에 또 봐!", ["thanks see you later", "see you later", "thanks bye", "see you"])
+          ],
+          react: "Bye bye, Jia! Talk to you soon! 👋💕", reactKo: "안녕 지아! 조만간 또 얘기하자! 👋💕",
+          nudge: "천천히 생각해도 돼! 😊 ‘Thank you! You too!’라고 말해 볼까?" }
+      ]
+    },
+    {
+      id: "icecream", emoji: "🍦", title: "아이스크림 가게", en: "Ice Cream Shop", tint: "#FFE0EC",
+      must: { en: "Can I get one more scoop, please?", ko: "한 스쿱 더 주세요!", tip: "‘Can I get ~, please?’는 주문할 때 만능 문장이야! ‘캔 아이 겟 원 모어 스쿱 플리즈’라고 말해 봐!" },
+      turns: [
+        { tutor: "Hey Jia! Welcome to Mia's Ice Cream Shop! 🍦 What flavor do you want?", ko: "안녕 지아! 미아 아이스크림 가게에 온 걸 환영해! 🍦 무슨 맛 먹을래?",
+          words: ["vanilla", "chocolate", "strawberry"], starter: "____, please!",
+          replies: [
+            rep("Vanilla, please.", "바닐라 주세요.", ["vanilla please", "vanilla", "i want vanilla", "i want vanilla please", "can i get vanilla"]),
+            rep("I want chocolate.", "초코 먹고 싶어.", ["i want chocolate", "chocolate", "chocolate please", "i want chocolate please"]),
+            rep("Strawberry, please.", "딸기 주세요.", ["strawberry please", "strawberry", "i want strawberry", "i want strawberry please"])
+          ],
+          react: "Ooh, great choice! I almost dropped the scoop, haha! 😂", reactKo: "오, 좋은 선택! 하마터면 스쿱 떨어뜨릴 뻔했어, 하하! 😂",
+          nudge: "천천히 생각해도 돼! 😊 ‘vanilla’, ‘chocolate’, ‘strawberry’ 중에 골라 말해 볼까?" },
+        { tutor: "One scoop or two scoops? 🍨", ko: "한 스쿱? 두 스쿱? 🍨",
+          words: ["one", "two", "scoops"], starter: "____ scoops, please!",
+          replies: [
+            rep("One scoop, please.", "한 스쿱 주세요.", ["one scoop please", "one scoop", "one", "just one"]),
+            rep("Two scoops, please.", "두 스쿱 주세요.", ["two scoops please", "two scoops", "two", "two scoop"]),
+            rep("Just one, please.", "그냥 하나만요.", ["just one please", "just one", "one only"])
+          ],
+          react: "Ooh la la! Coming right up! 🍦✨", reactKo: "우와~ 바로 나와요! 🍦✨",
+          nudge: "천천히 생각해도 돼! 😊 ‘one’ 아니면 ‘two’를 넣어서 말해 볼까?" },
+        { tutor: "Waffle cone or a cup?", ko: "와플 콘? 아니면 컵?",
+          words: ["cone", "cup", "waffle"], starter: "A ____, please.",
+          replies: [
+            rep("A cup, please.", "컵에 주세요.", ["a cup please", "cup please", "cup", "in a cup"]),
+            rep("A waffle cone, please.", "와플 콘 주세요.", ["a waffle cone please", "waffle cone", "cone please", "a cone please"]),
+            rep("Cone, please.", "콘 주세요.", ["cone please", "cone", "a cone please"])
+          ],
+          react: "Good pick! Let me scoop it super carefully... oops, a tiny drop! 😜", reactKo: "좋아! 조심조심 담아 볼게… 앗, 한 방울 떨어졌다! 😜",
+          nudge: "천천히 생각해도 돼! 😊 ‘cone’ 아니면 ‘cup’을 넣어서 말해 볼까?" },
+        { tutor: "Do you want any toppings? We have sprinkles, chocolate chips, and... gummy bears! 🐻", ko: "토핑 올릴까? 스프링클, 초코칩, 그리고… 곰돌이 젤리도 있어! 🐻",
+          words: ["sprinkles", "chocolate", "no"], starter: "Yes, ____ please!",
+          replies: [
+            rep("Yes, sprinkles, please.", "응, 스프링클 올려 줘!", ["yes sprinkles please", "sprinkles", "yes sprinkles", "sprinkles please"]),
+            rep("No, thank you.", "아니, 괜찮아!", ["no thank you", "no thanks", "no"]),
+            rep("Chocolate chips, please.", "초코칩 주세요.", ["chocolate chips please", "chocolate chips", "chips please"])
+          ],
+          react: "Yum yum! Rainbow sprinkles are the best! 🌈", reactKo: "냠냠! 무지개 스프링클이 최고지! 🌈",
+          nudge: "천천히 생각해도 돼! 😊 ‘sprinkles’ 아니면 ‘No, thank you’로 말해 볼까?" },
+        { tutor: "That will be three dollars! How will you pay? 💳", ko: "3달러예요! 어떻게 낼 거야? 💳",
+          words: ["card", "cash", "money"], starter: "Here is my ____.",
+          replies: [
+            rep("Here is my card.", "내 카드 여기 있어.", ["here is my card", "my card", "here is the card"]),
+            rep("Cash, please.", "현금으로 낼게.", ["cash please", "cash", "i will pay cash"]),
+            rep("Here you go!", "여기 있어!", ["here you go", "here", "here it is"])
+          ],
+          react: "Cha-ching! 🎉 Thank you, Jia! You're my favorite customer!", reactKo: "차링! 🎉 고마워 지아! 너는 내가 제일 좋아하는 손님이야!",
+          nudge: "천천히 생각해도 돼! 😊 ‘card’ 아니면 ‘cash’를 넣어서 말해 볼까?" },
+        { tutor: "Here's your ice cream! Careful, it's big! Enjoy! 🍦😋", ko: "자, 아이스크림 나왔어! 커다래, 조심해! 맛있게 먹어! 🍦😋",
+          words: ["thank", "yummy", "bye"], starter: "Thank you! ____",
+          replies: [
+            rep("Thank you so much!", "정말 고마워!", ["thank you so much", "thank you", "thanks a lot", "thanks"]),
+            rep("Yummy! Thanks!", "맛있겠다! 고마워!", ["yummy thanks", "yummy thank you", "yummy"]),
+            rep("Bye! Have a nice day!", "잘 가! 좋은 하루 보내!", ["bye have a nice day", "have a nice day", "bye bye", "bye"])
+          ],
+          react: "Haha, bye bye! Don't get brain freeze! 🥶😂", reactKo: "하하, 안녕! 머리 얼지 말고 천천히 먹어! 🥶😂",
+          nudge: "천천히 생각해도 돼! 😊 ‘Thank you so much!’라고 말해 볼까?" }
+      ]
+    },
+    {
+      id: "food", emoji: "🍕", title: "피자와 음식", en: "Pizza & Food", tint: "#FFE4D2",
+      must: { en: "Can I get a cheese pizza, please?", ko: "치즈 피자 하나 주세요!", tip: "가게에서 ‘Can I get ~, please?’라고 하면 ‘~ 주세요’가 돼! ‘캔 아이 겟 어 치즈 피자 플리즈’!" },
+      turns: [
+        { tutor: "Hey Jia! I'm SO hungry! 🍕 What do you want to eat for lunch?", ko: "지아야! 나 너무 배고파! 🍕 점심 뭐 먹고 싶어?",
+          words: ["pizza", "noodles", "rice"], starter: "I want to eat ____.",
+          replies: [
+            rep("I want to eat pizza.", "피자 먹고 싶어.", ["i want to eat pizza", "i want pizza", "pizza", "pizza please", "i want to eat pizza please"]),
+            rep("I want noodles.", "국수 먹고 싶어.", ["i want noodles", "noodles", "noodles please", "i want to eat noodles"]),
+            rep("Pizza, please.", "피자 주세요.", ["pizza please", "pizza", "i want pizza please"])
+          ],
+          react: "Ooh, me too! My tummy is singing, haha! 🎵", reactKo: "오 나도! 배에서 노래가 나와, 하하! 🎵",
+          nudge: "천천히 생각해도 돼! 😊 ‘pizza’ 아니면 ‘noodles’를 넣어서 말해 볼까?" },
+        { tutor: "What kind of pizza do you like? 🍕", ko: "어떤 피자 좋아해? 🍕",
+          words: ["cheese", "pepperoni", "potato"], starter: "I like ____ pizza.",
+          replies: [
+            rep("I like cheese pizza.", "치즈 피자 좋아해.", ["i like cheese pizza", "cheese pizza", "i like cheese"]),
+            rep("I like pepperoni pizza.", "페퍼로니 피자 좋아해.", ["i like pepperoni pizza", "pepperoni", "pepperoni pizza"]),
+            rep("Cheese pizza, please.", "치즈 피자 주세요.", ["cheese pizza please", "cheese pizza", "cheese"])
+          ],
+          react: "Ooh, yum! Cheese stretch! 🧀😋", reactKo: "우와 냠! 치즈가 쭉 늘어나겠다! 🧀😋",
+          nudge: "천천히 생각해도 돼! 😊 ‘cheese’ 아니면 ‘pepperoni’를 넣어 볼까?" },
+        { tutor: "Should we get some salad, too? 🥗", ko: "샐러드도 같이 먹을까? 🥗",
+          words: ["yes", "no", "little"], starter: "____, thank you.",
+          replies: [
+            rep("Yes, please.", "응, 좋아!", ["yes please", "yes", "sure"]),
+            rep("No, thank you.", "아니, 괜찮아.", ["no thank you", "no thanks", "no"]),
+            rep("Just a little.", "조금만.", ["just a little", "a little", "little"])
+          ],
+          react: "Haha, salad is okay... pizza is better, right? 😜", reactKo: "하하, 샐러드도 괜찮지만… 피자가 더 맛있지, 그치? 😜",
+          nudge: "천천히 생각해도 돼! 😊 ‘Yes, please’ 아니면 ‘No, thank you’!" },
+        { tutor: "What do you want to drink? 🥤", ko: "뭐 마실래? 🥤",
+          words: ["water", "juice", "milk"], starter: "I want ____.",
+          replies: [
+            rep("I want water.", "물 마실래.", ["i want water", "water", "water please"]),
+            rep("Apple juice, please.", "사과 주스 주세요.", ["apple juice please", "apple juice", "juice please", "juice"]),
+            rep("I want milk.", "우유 마실래.", ["i want milk", "milk", "milk please"])
+          ],
+          react: "Glug glug! Cheers, Jia! 🥤✨", reactKo: "꿀꺽꿀꺽! 짠, 지아! 🥤✨",
+          nudge: "천천히 생각해도 돼! 😊 ‘water’, ‘juice’, ‘milk’ 중에 하나 말해 볼까?" },
+        { tutor: "Mmm, this pizza is so good! Is yours yummy too? 😋", ko: "음, 이 피자 진짜 맛있다! 지아 것도 맛있어? 😋",
+          words: ["yes", "delicious", "yummy"], starter: "Yes, it's ____!",
+          replies: [
+            rep("Yes, it's delicious!", "응, 정말 맛있어!", ["yes it is delicious", "delicious", "it is delicious", "yes delicious", "its delicious"]),
+            rep("It's so good!", "너무 맛있어!", ["it is so good", "so good", "it is good", "its so good"]),
+            rep("Yummy!", "맛있어!", ["yummy", "yum", "very yummy"])
+          ],
+          react: "No way, me too! I could eat ten pizzas! 🍕😂", reactKo: "나도 똑같아! 피자 열 판도 먹을 수 있어! 🍕😂",
+          nudge: "천천히 생각해도 돼! 😊 ‘delicious’ 아니면 ‘yummy’를 넣어 볼까?" },
+        { tutor: "Oops, I got cheese on my nose! 😂 Let's wash our hands before the next slice!", ko: "앗, 내 코에 치즈 묻었어! 😂 다음 조각 먹기 전에 손 씻자!",
+          words: ["okay", "sure", "wash"], starter: "Okay, I will ____!",
+          replies: [
+            rep("Okay, I will!", "알겠어, 씻을게!", ["okay i will", "okay", "i will", "sure i will"]),
+            rep("Sure, let's wash!", "좋아, 씻자!", ["sure lets wash", "lets wash", "sure let us wash", "sure"]),
+            rep("Haha, you're silly!", "하하, 너 진짜 웃기다!", ["haha you are silly", "you are silly", "youre silly", "haha silly"])
+          ],
+          react: "Hahaha! Race you to the sink! 🏃💨", reactKo: "하하하! 세면대까지 달리기 시합! 🏃💨",
+          nudge: "천천히 생각해도 돼! 😊 ‘Okay, I will!’ 아니면 ‘Sure, let's wash!’" }
+      ]
+    },
+    {
+      id: "school", emoji: "🏫", title: "학교 이야기", en: "At School", tint: "#DCF2FF",
+      must: { en: "Can I play with you?", ko: "같이 놀아도 돼?", tip: "쉬는 시간에 친구에게 ‘캔 아이 플레이 위드 유?’라고 말해 봐! 친구가 생기는 마법 문장이야 ✨" },
+      turns: [
+        { tutor: "Hey Jia! How was school today? 🏫", ko: "지아야, 오늘 학교 어땠어? 🏫",
+          words: ["fun", "good", "hard"], starter: "It was ____!",
+          replies: [
+            rep("It was fun!", "재미있었어!", ["it was fun", "fun", "it is fun"]),
+            rep("It was good!", "좋았어!", ["it was good", "good", "it is good"]),
+            rep("It was a little hard.", "조금 어려웠어.", ["it was a little hard", "a little hard", "hard", "it was hard"])
+          ],
+          react: "Ooh, tell me more! I wanna hear everything! 🍿", reactKo: "오, 더 얘기해 줘! 다 듣고 싶어! 🍿",
+          nudge: "천천히 생각해도 돼! 😊 ‘fun’, ‘good’, ‘hard’ 중에 하나 넣어 볼까?" },
+        { tutor: "What is your favorite class? 🎨", ko: "제일 좋아하는 수업은 뭐야? 🎨",
+          words: ["art", "music", "math"], starter: "I like ____ class.",
+          replies: [
+            rep("I like art class.", "미술 시간 좋아해.", ["i like art class", "art", "art class", "i like art"]),
+            rep("My favorite is music.", "제일 좋아하는 건 음악이야.", ["my favorite is music", "music", "i like music", "i like music class"]),
+            rep("I like math.", "수학 좋아해.", ["i like math", "math", "math class"])
+          ],
+          react: "Ooh cool! Can you teach me something you learned? 🤩", reactKo: "우와 멋지다! 오늘 배운 거 하나만 알려 줄래? 🤩",
+          nudge: "천천히 생각해도 돼! 😊 ‘art’, ‘music’, ‘math’ 중에 하나 말해 볼까?" },
+        { tutor: "What do you do at break time? 🤸", ko: "쉬는 시간에 뭐 해? 🤸",
+          words: ["play", "run", "read"], starter: "I ____ with my friends.",
+          replies: [
+            rep("I play with my friends.", "친구들이랑 놀아.", ["i play with my friends", "play with friends", "play", "i play with friends"]),
+            rep("I run on the playground.", "놀이터에서 뛰어.", ["i run on the playground", "run", "i run", "playground"]),
+            rep("I read books.", "책을 읽어.", ["i read books", "read books", "read", "i read"])
+          ],
+          react: "Whoa, that sounds so fun! I wish I was at your school! 🏃💨", reactKo: "와, 완전 재밌겠다! 나도 지아 학교에 가고 싶어! 🏃💨",
+          nudge: "천천히 생각해도 돼! 😊 ‘play’, ‘run’, ‘read’ 중에 넣어서 말해 볼까?" },
+        { tutor: "What is in your school bag? 🎒", ko: "책가방 안에 뭐가 있어? 🎒",
+          words: ["books", "pencils", "lunch"], starter: "I have ____ in my bag.",
+          replies: [
+            rep("I have books and pencils.", "책과 연필이 있어.", ["i have books and pencils", "books and pencils", "books", "pencils"]),
+            rep("There are notebooks.", "공책들이 있어.", ["there are notebooks", "notebooks", "notebook", "i have notebooks"]),
+            rep("My lunch box is in it.", "도시락통이 들어 있어.", ["my lunch box is in it", "lunch box", "my lunchbox", "lunchbox"])
+          ],
+          react: "Ooh, show me the coolest thing in there! ✏️✨", reactKo: "오, 제일 신기한 거 보여 줘! ✏️✨",
+          nudge: "천천히 생각해도 돼! 😊 ‘books’ 아니면 ‘pencils’를 넣어 볼까?" },
+        { tutor: "Do you like your teacher? 👩‍🏫", ko: "선생님 좋아해? 👩‍🏫",
+          words: ["yes", "kind", "nice"], starter: "Yes, ____!",
+          replies: [
+            rep("Yes, I like my teacher.", "응, 선생님 좋아해.", ["yes i like my teacher", "i like my teacher", "yes i like teacher"]),
+            rep("Yes, she is very kind.", "응, 정말 친절하셔.", ["yes she is very kind", "she is very kind", "very kind", "kind"]),
+            rep("I love my teacher.", "선생님이 정말 좋아.", ["i love my teacher", "love my teacher", "i love teacher"])
+          ],
+          react: "Aww, sweet! A kind teacher is like a treasure! 💎💖", reactKo: "아이, 달콤한데! 친절한 선생님은 보물 같지! 💎💖",
+          nudge: "천천히 생각해도 돼! 😊 ‘Yes, she is very kind’라고 말해 볼까?" },
+        { tutor: "You did so great today! See you tomorrow, Jia! 👋", ko: "오늘 정말 잘했어! 내일 또 봐, 지아! 👋",
+          words: ["see", "bye", "thank"], starter: "See you ____!",
+          replies: [
+            rep("See you tomorrow!", "내일 봐!", ["see you tomorrow", "tomorrow", "see you"]),
+            rep("Bye, Mia!", "안녕, 미아!", ["bye mia", "bye", "goodbye mia"]),
+            rep("Thank you! Bye!", "고마워! 안녕!", ["thank you bye", "thank you", "bye thanks", "thanks bye"])
+          ],
+          react: "Bye bye! High five! ✋😄", reactKo: "안녕! 하이파이브! ✋😄",
+          nudge: "천천히 생각해도 돼! 😊 ‘See you tomorrow!’라고 말해 볼까?" }
+      ]
+    },
+    {
+      id: "animals", emoji: "🐶", title: "동물과 장난감", en: "Favorite Animals & Toys", tint: "#DFF7E4",
+      must: { en: "What's your favorite animal?", ko: "제일 좋아하는 동물이 뭐야?", tip: "새로운 친구에게 ‘왓츠 유어 페이버릿 애니멀?’이라고 물어보면 대화가 술술 시작돼!" },
+      turns: [
+        { tutor: "Hey Jia! I have a super important question! 🐾 Do you like animals?", ko: "지아야! 엄청 중요한 질문이 있어! 🐾 동물 좋아해?",
+          words: ["yes", "love", "like"], starter: "Yes, I ____ animals!",
+          replies: [
+            rep("Yes, I love animals!", "응, 동물 정말 좋아해!", ["yes i love animals", "i love animals", "yes", "love animals"]),
+            rep("Yes, I do!", "응, 좋아!", ["yes i do", "yes"]),
+            rep("I like dogs very much.", "개를 정말 좋아해.", ["i like dogs very much", "i like dogs", "dogs", "i love dogs"])
+          ],
+          react: "No way, me too!! We're animal twins! 🐶🐱", reactKo: "말도 안 돼, 나도!! 우리 동물 쌍둥이야! 🐶🐱",
+          nudge: "천천히 생각해도 돼! 😊 ‘Yes, I love animals!’라고 말해 볼까?" },
+        { tutor: "What is your favorite animal? 🦁", ko: "제일 좋아하는 동물은 뭐야? 🦁",
+          words: ["dog", "cat", "rabbit"], starter: "My favorite animal is a ____.",
+          replies: [
+            rep("My favorite animal is a dog.", "제일 좋아하는 동물은 개야.", ["my favorite animal is a dog", "dog", "dogs", "i like dogs", "my favorite is dog"]),
+            rep("I like cats.", "고양이 좋아해.", ["i like cats", "cats", "cat", "i love cats"]),
+            rep("I love rabbits.", "토끼를 정말 좋아해.", ["i love rabbits", "rabbits", "rabbit", "i like rabbits"])
+          ],
+          react: "Ooh, great pick! Imagine it wearing a tiny hat! 🎩😂", reactKo: "오 좋은 선택! 작은 모자를 쓴 모습 상상해 봐! 🎩😂",
+          nudge: "천천히 생각해도 돼! 😊 ‘dog’, ‘cat’, ‘rabbit’ 중에 하나 말해 볼까?" },
+        { tutor: "Do you have a pet at home? 🐾", ko: "집에 키우는 동물 있어? 🐾",
+          words: ["yes", "no", "dog"], starter: "Yes, I have a ____.",
+          replies: [
+            rep("Yes, I have a dog.", "응, 개 키워.", ["yes i have a dog", "i have a dog", "yes i have dog", "dog"]),
+            rep("No, I don't.", "아니, 없어.", ["no i dont", "no", "no i do not"]),
+            rep("I want a puppy.", "강아지 키우고 싶어.", ["i want a puppy", "puppy", "i want puppy"])
+          ],
+          react: "Aww! I want to give it a big hug! 🤗", reactKo: "아이 귀여워! 꼭 안아 주고 싶다! 🤗",
+          nudge: "천천히 생각해도 돼! 😊 ‘Yes, I have a dog’ 아니면 ‘No, I don't’!" },
+        { tutor: "What is your favorite toy? 🧸", ko: "제일 좋아하는 장난감은 뭐야? 🧸",
+          words: ["lego", "doll", "robot"], starter: "My favorite toy is ____.",
+          replies: [
+            rep("My favorite toy is LEGO.", "제일 좋아하는 장난감은 레고야.", ["my favorite toy is lego", "lego", "legos", "i like lego"]),
+            rep("I like dolls.", "인형 좋아해.", ["i like dolls", "dolls", "doll", "i love dolls"]),
+            rep("I like my robot.", "내 로봇 좋아해.", ["i like my robot", "robot", "my robot", "i love my robot"])
+          ],
+          react: "Whoa! Can your toy do a funny dance? 💃😂", reactKo: "와! 네 장난감이 웃긴 춤 출 수 있어? 💃😂",
+          nudge: "천천히 생각해도 돼! 😊 ‘LEGO’, ‘dolls’, ‘robot’ 중에 하나 말해 볼까?" },
+        { tutor: "What does your toy look like? 👀", ko: "그 장난감은 어떻게 생겼어? 👀",
+          words: ["small", "blue", "cute"], starter: "It is ____ and ____.",
+          replies: [
+            rep("It is small and cute.", "작고 귀여워.", ["it is small and cute", "small and cute", "cute", "it is cute"]),
+            rep("It is blue and big.", "파랗고 커.", ["it is blue and big", "blue and big", "blue", "it is big"]),
+            rep("It has long ears.", "긴 귀가 있어.", ["it has long ears", "long ears", "ears", "it has ears"])
+          ],
+          react: "Haha, sounds adorable! I can almost see it! ✨", reactKo: "하하, 너무 귀엽겠다! 눈에 보이는 것 같아! ✨",
+          nudge: "천천히 생각해도 돼! 😊 ‘small’, ‘blue’, ‘cute’를 넣어서 말해 볼까?" },
+        { tutor: "That sounds so fun! Can I see it next time? 📸", ko: "정말 재미있겠다! 다음에 보여 줄 수 있어? 📸",
+          words: ["sure", "yes", "show"], starter: "Sure, I can ____!",
+          replies: [
+            rep("Sure, I can show you.", "그럼, 보여 줄게!", ["sure i can show you", "i can show you", "sure show you", "sure"]),
+            rep("Yes, of course!", "응, 당연하지!", ["yes of course", "of course", "yes sure", "of course i can"]),
+            rep("Okay, next time!", "좋아, 다음에!", ["okay next time", "next time", "okay", "see you next time"])
+          ],
+          react: "Yay! Pinky promise! 🤙😆", reactKo: "신난다! 새끼손가락 약속! 🤙😆",
+          nudge: "천천히 생각해도 돼! 😊 ‘Sure, I can show you!’라고 말해 볼까?" }
+      ]
+    },
+    {
+      id: "airport", emoji: "✈️", title: "공항과 여행", en: "Airport & Travel", tint: "#E0E8FF",
+      must: { en: "Where is Gate five, please?", ko: "5번 게이트가 어디예요?", tip: "공항에서 길을 물을 땐 ‘웨어 이즈 게이트 파이브, 플리즈?’라고 말해! 숫자만 바꾸면 어디든 물어볼 수 있어!" },
+      turns: [
+        { tutor: "Hey Jia! Welcome to the airport! ✈️ May I see your ticket, please?", ko: "지아야, 공항에 온 걸 환영해! ✈️ 티켓 좀 보여 줄래?",
+          words: ["here", "ticket", "yes"], starter: "Here is my ____.",
+          replies: [
+            rep("Here is my ticket.", "내 티켓 여기 있어.", ["here is my ticket", "my ticket", "ticket", "here is the ticket"]),
+            rep("Sure, here you go.", "그럼, 여기 있어.", ["sure here you go", "here you go", "sure", "here it is"]),
+            rep("Yes, here it is.", "응, 여기 있어.", ["yes here it is", "here it is", "yes here"])
+          ],
+          react: "Ooh, a golden ticket! Just kidding, haha! 🎫✨", reactKo: "우와, 황금 티켓이네! 농담이야, 하하! 🎫✨",
+          nudge: "천천히 생각해도 돼! 😊 ‘Here is my ticket’이라고 말해 볼까?" },
+        { tutor: "Where are you flying today? 🌍", ko: "오늘 어디로 가? 🌍",
+          words: ["sydney", "jeju", "japan"], starter: "I'm flying to ____.",
+          replies: [
+            rep("I'm flying to Sydney.", "시드니에 가!", ["i am flying to sydney", "im flying to sydney", "flying to sydney", "sydney", "to sydney"]),
+            rep("I'm going to Jeju.", "제주에 가!", ["i am going to jeju", "im going to jeju", "going to jeju", "jeju", "to jeju"]),
+            rep("I'm flying to Japan.", "일본에 가!", ["i am flying to japan", "im flying to japan", "flying to japan", "japan", "to japan"])
+          ],
+          react: "Whoa, amazing! Can I come in your suitcase? 🧳😂", reactKo: "와, 멋지다! 내가 지아 캐리어에 같이 들어가도 돼? 🧳😂",
+          nudge: "천천히 생각해도 돼! 😊 ‘I'm flying to Sydney!’처럼 말해 볼까?" },
+        { tutor: "How many bags do you have? 🎒", ko: "가방이 몇 개야? 🎒",
+          words: ["one", "two", "bag"], starter: "I have ____ ____.",
+          replies: [
+            rep("I have one bag.", "가방 하나 있어.", ["i have one bag", "one bag", "one", "just one bag"]),
+            rep("I have two bags.", "가방 두 개 있어.", ["i have two bags", "two bags", "two", "two bag"]),
+            rep("Just this one.", "이것 하나만.", ["just this one", "this one", "only this one"])
+          ],
+          react: "Cool! One bag, two bags, red bag, blue bag... haha! 🎒🟥🟦", reactKo: "멋지다! 한 개 가방, 두 개 가방, 빨간 가방, 파란 가방… 하하! 🎒🟥🟦",
+          nudge: "천천히 생각해도 돼! 😊 ‘one’ 아니면 ‘two’를 넣어서 말해 볼까?" },
+        { tutor: "Window seat or aisle seat? 🪟", ko: "창가 자리? 아니면 통로 자리? 🪟",
+          words: ["window", "aisle", "seat"], starter: "A ____ seat, please.",
+          replies: [
+            rep("A window seat, please.", "창가 자리 주세요.", ["a window seat please", "window seat", "window", "window seat please"]),
+            rep("An aisle seat, please.", "통로 자리 주세요.", ["an aisle seat please", "aisle seat", "aisle", "aisle seat please"]),
+            rep("Window seat, please.", "창가 자리 주세요.", ["window seat please", "window seat", "window"])
+          ],
+          react: "Ooh, window seat! You can see the fluffy clouds! ☁️✨", reactKo: "오, 창가 자리! 폭신한 구름을 볼 수 있겠다! ☁️✨",
+          nudge: "천천히 생각해도 돼! 😊 ‘window’ 아니면 ‘aisle’을 넣어 볼까?" },
+        { tutor: "Are you excited about your trip? 🤩", ko: "여행 기대돼? 🤩",
+          words: ["yes", "excited", "can't wait"], starter: "Yes, I'm so ____!",
+          replies: [
+            rep("Yes, I'm so excited!", "응, 정말 기대돼!", ["yes i am so excited", "im so excited", "so excited", "excited", "i am excited"]),
+            rep("I can't wait!", "빨리 가고 싶어!", ["i cant wait", "cant wait", "cannot wait", "i can not wait"]),
+            rep("Yes, very excited!", "응, 엄청 기대돼!", ["yes very excited", "very excited", "so excited", "excited"])
+          ],
+          react: "Me too! I'm doing a happy dance! 💃🕺", reactKo: "나도! 신나서 춤추고 있어! 💃🕺",
+          nudge: "천천히 생각해도 돼! 😊 ‘Yes, I'm so excited!’라고 말해 볼까?" },
+        { tutor: "Have a wonderful flight! Boarding is at Gate five. 🚪", ko: "즐거운 여행 돼! 5번 게이트에서 탑승해! 🚪",
+          words: ["thank", "gate", "bye"], starter: "Thank you very ____!",
+          replies: [
+            rep("Thank you very much!", "정말 고마워!", ["thank you very much", "thank you", "thanks a lot", "thanks"]),
+            rep("Bye! Thank you!", "잘 가! 고마워!", ["bye thank you", "bye thanks", "thank you bye", "bye"]),
+            rep("Have a nice day!", "좋은 하루 보내!", ["have a nice day", "nice day", "good day"])
+          ],
+          react: "Bye bye! Fly safe, Captain Jia! ✈️👩‍✈️", reactKo: "안녕! 지아 기장님, 안전하게 다녀와! ✈️👩‍✈️",
+          nudge: "천천히 생각해도 돼! 😊 ‘Thank you very much!’라고 말해 볼까?" }
+      ]
+    },
+    {
+      id: "shopping", emoji: "🛍️", title: "쇼핑과 색깔", en: "Shopping & Colors", tint: "#F2E2FF",
+      must: { en: "Can I try this on?", ko: "이거 입어 봐도 돼요?", tip: "옷 가게에서 ‘캔 아이 트라이 디스 온?’이라고 하면 입어 볼 수 있어! ‘try on’은 ‘입어 보다’라는 뜻이야!" },
+      turns: [
+        { tutor: "Hey Jia! Welcome to my little shop! 🛍️ Can I help you?", ko: "지아야, 내 작은 가게에 온 걸 환영해! 🛍️ 뭐 찾고 있어?",
+          words: ["shirt", "notebook", "pencil"], starter: "I'm looking for a ____.",
+          replies: [
+            rep("I'm looking for a T-shirt.", "티셔츠 찾고 있어.", ["i am looking for a t shirt", "im looking for a t shirt", "looking for a t shirt", "t shirt", "tshirt"]),
+            rep("I want a notebook.", "공책 사고 싶어.", ["i want a notebook", "notebook", "a notebook", "i want notebook"]),
+            rep("I need a pencil case.", "필통이 필요해.", ["i need a pencil case", "pencil case", "i want a pencil case", "pencil case please"])
+          ],
+          react: "Ooh, good choice! Everything here is sparkly! ✨", reactKo: "오 좋은 선택! 여기 있는 건 다 반짝반짝해! ✨",
+          nudge: "천천히 생각해도 돼! 😊 ‘T-shirt’, ‘notebook’, ‘pencil case’ 중에 하나 말해 볼까?" },
+        { tutor: "What color do you want? 🎨", ko: "무슨 색 원해? 🎨",
+          words: ["purple", "pink", "blue"], starter: "I want ____.",
+          replies: [
+            rep("I want a purple one.", "보라색으로 할래.", ["i want a purple one", "purple", "purple one", "i like purple"]),
+            rep("Pink, please.", "핑크 주세요.", ["pink please", "pink", "i want pink", "i want pink one"]),
+            rep("Blue, please.", "파란색 주세요.", ["blue please", "blue", "i want blue", "i want blue one"])
+          ],
+          react: "Ooh, pretty! That color is so you! 💜", reactKo: "오 예쁘다! 그 색 완전 지아 스타일이야! 💜",
+          nudge: "천천히 생각해도 돼! 😊 ‘purple’, ‘pink’, ‘blue’ 중에 하나 말해 볼까?" },
+        { tutor: "What size do you need? 📏", ko: "사이즈는 뭐가 필요해? 📏",
+          words: ["small", "medium", "size"], starter: "____, please.",
+          replies: [
+            rep("Small, please.", "작은 걸로 주세요.", ["small please", "small", "a small one", "i need small"]),
+            rep("Medium, please.", "중간 걸로 주세요.", ["medium please", "medium", "a medium one"]),
+            rep("I need a small size.", "작은 사이즈 필요해.", ["i need a small size", "small size", "i need small size"])
+          ],
+          react: "Hmm, let me measure... yep, cute size! 📏😆", reactKo: "음, 재어 볼게… 응, 귀여운 사이즈! 📏😆",
+          nudge: "천천히 생각해도 돼! 😊 ‘Small, please’ 아니면 ‘Medium, please’!" },
+        { tutor: "Ta-da! How about this one? ✨", ko: "짜잔! 이거 어때? ✨",
+          words: ["love", "pretty", "perfect"], starter: "I ____ it!",
+          replies: [
+            rep("I love it!", "완전 마음에 들어!", ["i love it", "love it", "i like it"]),
+            rep("It's so pretty!", "너무 예뻐!", ["it is so pretty", "so pretty", "pretty", "its pretty"]),
+            rep("It's perfect!", "딱 좋아!", ["it is perfect", "perfect", "its perfect"])
+          ],
+          react: "Yay! It's got little stars on it! ⭐", reactKo: "신난다! 작은 별들이 붙어 있어! ⭐",
+          nudge: "천천히 생각해도 돼! 😊 ‘I love it!’ 아니면 ‘It's so pretty!’" },
+        { tutor: "Do you want to try it on? 🪞", ko: "입어 볼래? 🪞",
+          words: ["yes", "no", "sure"], starter: "____, please.",
+          replies: [
+            rep("Yes, please.", "응, 입어 볼래!", ["yes please", "yes", "sure", "i will try it on"]),
+            rep("No, thank you.", "아니, 괜찮아.", ["no thank you", "no thanks", "no"]),
+            rep("Sure, I will.", "좋아, 그럴게!", ["sure i will", "sure", "i will", "yes i will"])
+          ],
+          react: "The fitting room is that way! I'll do a silly dance while I wait! 💃", reactKo: "탈의실은 저쪽이야! 기다리는 동안 나 웃긴 춤 출게! 💃",
+          nudge: "천천히 생각해도 돼! 😊 ‘Yes, please’ 아니면 ‘No, thank you’!" },
+        { tutor: "It looks great on you! How will you pay? 💳", ko: "정말 잘 어울려! 어떻게 계산할까? 💳",
+          words: ["card", "cash", "here"], starter: "Here is my ____.",
+          replies: [
+            rep("By card, please.", "카드로 낼게.", ["by card please", "by card", "card", "card please"]),
+            rep("Here is my card.", "내 카드 여기 있어.", ["here is my card", "my card", "here is the card"]),
+            rep("Cash, please.", "현금으로 낼게.", ["cash please", "cash", "i will pay cash"])
+          ],
+          react: "Cha-ching! Thank you, best customer ever! 🎀", reactKo: "차링! 고마워, 최고의 손님! 🎀",
+          nudge: "천천히 생각해도 돼! 😊 ‘Here is my card!’라고 말해 볼까?" }
+      ]
+    },
+    {
+      id: "doctor", emoji: "🏥", title: "병원에서", en: "At the Doctor", tint: "#DDF6EF",
+      must: { en: "My throat hurts.", ko: "목이 아파요.", tip: "아픈 곳을 말할 땐 ‘마이 쓰로트 허츠’라고 해! ‘hurts’는 ‘아프다’라는 뜻이야." },
+      turns: [
+        { tutor: "Hi Jia! It's Doctor Mia! 🩺 What's wrong today?", ko: "안녕 지아! 나 미아 선생님이야! 🩺 오늘 어디가 안 좋아?",
+          words: ["headache", "throat", "fever"], starter: "I have a ____.",
+          replies: [
+            rep("I have a headache.", "머리가 아파.", ["i have a headache", "headache", "my head hurts", "i have headache"]),
+            rep("My throat hurts.", "목이 아파.", ["my throat hurts", "throat", "sore throat", "my throat is sore"]),
+            rep("I have a fever.", "열이 나.", ["i have a fever", "fever", "i have fever"])
+          ],
+          react: "Oh no! Come sit here. I'll be super gentle, promise! 🩹", reactKo: "어머! 여기 앉아. 엄청 살살해 줄게, 약속! 🩹",
+          nudge: "천천히 생각해도 돼! 😊 ‘headache’, ‘throat’, ‘fever’ 중에 하나 말해 볼까?" },
+        { tutor: "When did it start? ⏰", ko: "언제부터 아팠어? ⏰",
+          words: ["yesterday", "morning", "ago"], starter: "Since ____.",
+          replies: [
+            rep("Since yesterday.", "어제부터 아팠어.", ["since yesterday", "yesterday"]),
+            rep("This morning.", "오늘 아침부터.", ["this morning", "morning", "today morning"]),
+            rep("Two days ago.", "이틀 전부터.", ["two days ago", "two days", "days ago"])
+          ],
+          react: "Got it! Thank you for telling me! 🧐", reactKo: "알겠어! 말해 줘서 고마워! 🧐",
+          nudge: "천천히 생각해도 돼! 😊 ‘Since yesterday’ 아니면 ‘This morning’!" },
+        { tutor: "Does it hurt a lot? 😟", ko: "많이 아파? 😟",
+          words: ["yes", "little", "not much"], starter: "Yes, ____.",
+          replies: [
+            rep("Yes, a little.", "응, 조금.", ["yes a little", "a little", "a little bit", "yes a bit"]),
+            rep("No, not much.", "아니, 별로 안 아파.", ["no not much", "not much", "no", "not really"]),
+            rep("Yes, it hurts a lot.", "응, 많이 아파.", ["yes it hurts a lot", "it hurts a lot", "hurts a lot", "a lot"])
+          ],
+          react: "Aw, you're so brave! I'll blow a magic boo-boo kiss! 😘✨", reactKo: "아이, 너무 용감하다! 마법 주문을 불어 줄게! 😘✨",
+          nudge: "천천히 생각해도 돼! 😊 ‘Yes, a little’ 아니면 ‘No, not much’!" },
+        { tutor: "Did you take any medicine? 💊", ko: "약은 먹었어? 💊",
+          words: ["yes", "no", "water"], starter: "No, I ____.",
+          replies: [
+            rep("No, I didn't.", "아니, 안 먹었어.", ["no i didnt", "no i did not", "no", "not yet"]),
+            rep("Yes, I did.", "응, 먹었어.", ["yes i did", "yes", "i did"]),
+            rep("I drank some water.", "물은 마셨어.", ["i drank some water", "i drank water", "water", "some water"])
+          ],
+          react: "Good job! Water is super power! 💧", reactKo: "잘했어! 물은 슈퍼 파워야! 💧",
+          nudge: "천천히 생각해도 돼! 😊 ‘No, I didn't’ 아니면 ‘Yes, I did’!" },
+        { tutor: "You have a tiny cold. Please rest and drink warm water! 🍵", ko: "감기 기운이 조금 있어. 푹 쉬고 따뜻한 물 마셔! 🍵",
+          words: ["okay", "thank", "rest"], starter: "Okay, I ____.",
+          replies: [
+            rep("Okay, I will.", "알겠어, 그럴게.", ["okay i will", "okay", "i will", "yes i will"]),
+            rep("Thank you, Doctor.", "고마워요, 선생님.", ["thank you doctor", "thanks doctor", "thank you", "thanks"]),
+            rep("I will rest at home.", "집에서 쉴게.", ["i will rest at home", "rest at home", "i will rest", "rest"])
+          ],
+          react: "Good! And no monster jumps on the bed, okay? Haha! 🛏️😜", reactKo: "좋아! 침대에서 괴물 점프는 안 되기! 알았지? 하하! 🛏️😜",
+          nudge: "천천히 생각해도 돼! 😊 ‘Okay, I will’ 아니면 ‘Thank you, Doctor’!" },
+        { tutor: "Take this medicine twice a day. Feel better soon, Jia! 💖", ko: "이 약을 하루에 두 번 먹어. 빨리 나아, 지아! 💖",
+          words: ["thank", "better", "bye"], starter: "Thank you, ____!",
+          replies: [
+            rep("Thank you, Doctor!", "고마워요, 선생님!", ["thank you doctor", "thanks doctor", "thank you", "thank you doctor mia"]),
+            rep("I feel better now.", "이제 괜찮아졌어.", ["i feel better now", "feel better", "better now", "i am better"]),
+            rep("Goodbye, Doctor!", "안녕히 계세요, 선생님!", ["goodbye doctor", "bye doctor", "goodbye", "bye"])
+          ],
+          react: "Bye bye! Get well soon! 🩺💕", reactKo: "안녕! 빨리 나아! 🩺💕",
+          nudge: "천천히 생각해도 돼! 😊 ‘Thank you, Doctor!’라고 말해 볼까?" }
+      ]
+    }
+  ];
+  var SCEN_BY_ID = {};
+  SCENARIOS.forEach(function(s){ SCEN_BY_ID[s.id] = s; });
+
+  var AI_MUST_DEFAULT = {
+    en: "Can I say that again, please?",
+    ko: "다시 한 번 말해 줄래요?",
+    tip: "영어가 잘 안 들릴 때 ‘캔 아이 세이 댓 어게인, 플리즈?’라고 말해 봐! 다시 말해 달라고 정중하게 부탁하는 문장이야."
+  };
+  var AI_SCENARIO = { id: "ai", emoji: "🤖", title: "AI 자유대화", en: "Free Talk with Mia", tint: "#E0EBFF", must: AI_MUST_DEFAULT };
+
+  /* ============================================================
+     사운드 (Web Audio)
+  ============================================================ */
+  var audioCtx = null, ringTimer = null;
+  function ensureAudio(){
+    if(!audioCtx){
+      try{
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(AC) audioCtx = new AC();
+      }catch(e){}
+    }
+    if(audioCtx && audioCtx.state === "suspended"){ try{ audioCtx.resume(); }catch(e){} }
+    return audioCtx;
+  }
+  function tone(freq, when, dur, type, vol){
+    if(!audioCtx) return;
+    try{
+      var t0 = audioCtx.currentTime + (when || 0);
+      var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.setValueAtTime(freq, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.055, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.2));
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(t0); osc.stop(t0 + (dur || 0.2) + 0.05);
+    }catch(e){}
+  }
+  function sfx(name){
+    if(!state.soundOn) return;
+    if(!ensureAudio()) return;
+    if(name === "ring"){ tone(880, 0, 0.26, "sine", 0.05); tone(1174.66, 0.2, 0.34, "sine", 0.045); }
+    else if(name === "answer"){ tone(523.25, 0, 0.12); tone(659.25, 0.09, 0.12); tone(783.99, 0.18, 0.22); }
+    else if(name === "pop"){ tone(740, 0, 0.09, "sine", 0.05); }
+    else if(name === "ding"){ tone(1046.5, 0, 0.16, "sine", 0.05); tone(1318.5, 0.1, 0.24, "sine", 0.045); }
+    else if(name === "star"){ tone(1318.5, 0, 0.1, "sine", 0.05); tone(1567.98, 0.07, 0.12, "sine", 0.05); tone(2093, 0.14, 0.24, "sine", 0.045); }
+    else if(name === "boing"){ tone(392, 0, 0.2, "triangle", 0.045); tone(294, 0.12, 0.26, "triangle", 0.04); }
+    else if(name === "bye"){ tone(783.99, 0, 0.16, "sine", 0.05); tone(587.33, 0.15, 0.26, "sine", 0.045); }
+  }
+  function startRing(){
+    stopRing();
+    sfx("ring");
+    ringTimer = setInterval(function(){ sfx("ring"); }, 2100);
+  }
+  function stopRing(){ if(ringTimer){ clearInterval(ringTimer); ringTimer = null; } }
+
+  /* ============================================================
+     음성 (Web Speech API) — 또래 여자아이 톤
+  ============================================================ */
+  var ttsSeq = 0, ttsEndGuard = null, allVoices = [];
+  var VOICE_PRIORITY = ["ava", "zoe", "samantha", "allison", "nicky", "google us english", "microsoft aria", "microsoft jenny", "microsoft zira", "susan", "tessa", "flo", "sandy", "shelley", "kathy", "princess"];
+
+  function listVoices(){
+    try{ return ("speechSynthesis" in window) ? (window.speechSynthesis.getVoices() || []) : []; }catch(e){ return []; }
+  }
+  function refreshVoices(){
+    allVoices = listVoices();
+    var sel = $("setVoice");
+    var sm = $("settingsModal");
+    if(sel && sm && !sm.hidden) fillVoiceSelect();
+  }
+  if("speechSynthesis" in window){
+    refreshVoices();
+    try{ window.speechSynthesis.onvoiceschanged = refreshVoices; }catch(e){}
+    setTimeout(refreshVoices, 400);
+    setTimeout(refreshVoices, 1400);
+    setTimeout(refreshVoices, 3000);
+  }
+  function pickVoice(nameOverride){
+    var all = listVoices();
+    if(!all.length) all = allVoices;
+    if(!all.length) return null;
+    if(nameOverride){
+      for(var i = 0; i < all.length; i++){ if(all[i].name === nameOverride) return all[i]; }
+    }
+    var enUS = all.filter(function(v){ return /^en[-_]US/i.test(v.lang || ""); });
+    var pool = enUS.length ? enUS : all.filter(function(v){ return /^en/i.test(v.lang || ""); });
+    if(!pool.length) pool = all;
+    for(var p = 0; p < VOICE_PRIORITY.length; p++){
+      for(var j = 0; j < pool.length; j++){
+        if((pool[j].name || "").toLowerCase().indexOf(VOICE_PRIORITY[p]) >= 0) return pool[j];
+      }
+    }
+    return pool[0] || null;
+  }
+  function speak(text, opts){
+    opts = opts || {};
+    if(!("speechSynthesis" in window)){
+      if(opts.onstart) opts.onstart();
+      setTimeout(function(){ if(opts.onend) opts.onend(); }, Math.min(3200, 900 + String(text || "").length * 28));
+      return;
+    }
+    var token = ++ttsSeq;
+    clearTimeout(ttsEndGuard);
+    try{ window.speechSynthesis.cancel(); }catch(e){}
+    var u = new SpeechSynthesisUtterance(String(text || ""));
+    u.lang = "en-US";
+    var vn = (opts.voiceName != null) ? opts.voiceName : state.voiceName;
+    var v = pickVoice(vn || null);
+    if(v) u.voice = v;
+    u.rate = opts.rate || 0.92;
+    u.pitch = (opts.pitch != null) ? opts.pitch : state.voicePitch;
+    u.volume = 1;
+    var started = false, ended = false;
+    var doStart = function(){
+      if(token !== ttsSeq || started) return;
+      started = true;
+      if(!opts.preview) setSpeakingUI(true);
+      if(opts.onstart) opts.onstart();
+    };
+    var doEnd = function(){
+      if(token !== ttsSeq || ended) return;
+      ended = true;
+      clearTimeout(ttsEndGuard);
+      if(!opts.preview) setSpeakingUI(false);
+      if(opts.onend) opts.onend();
+    };
+    u.onstart = doStart;
+    u.onend = doEnd;
+    u.onerror = doEnd;
+    var est = Math.max(1400, String(text || "").length * 90 / Math.max(0.5, u.rate) + 2600);
+    ttsEndGuard = setTimeout(doEnd, est);
+    try{ window.speechSynthesis.speak(u); }catch(e){ doEnd(); }
+  }
+  function stopTTS(){
+    ttsSeq++;
+    clearTimeout(ttsEndGuard);
+    try{ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }catch(e){}
+    var s = $("activeScreen"); if(s) s.classList.remove("speaking");
+  }
+
+  /* ============================================================
+     미아 표정 상태
+  ============================================================ */
+  var MOOD_LABEL = {
+    idle: "🎧 통화 연결됨",
+    speaking: "🗣️ 미아가 말하는 중",
+    listening: "👂 미아가 듣고 있어요",
+    thinking: "💭 미아가 생각 중…",
+    celebrating: "🎉 신났어요!",
+    ringing: "📹 전화 오는 중…"
+  };
+  function setMood(m){
+    var a = $("incomingFrame"); if(a) a.setAttribute("data-mood", m);
+    var b = $("videoFrame"); if(b) b.setAttribute("data-mood", m);
+    var chip = $("moodChip"); if(chip) chip.textContent = MOOD_LABEL[m] || MOOD_LABEL.idle;
+  }
+  function setSpeakingUI(on){
+    var screen = $("activeScreen"); if(!screen) return;
+    screen.classList.toggle("speaking", !!on);
+    if(!call) return;
+    if(on){
+      if(call.phase === "reacting") setMood("celebrating");
+      else if(call.phase === "listening") setMood("listening");
+      else if(call.phase === "thinking") setMood("thinking");
+      else setMood("speaking");
+    } else {
+      if(call.phase === "listening") setMood("listening");
+      else if(call.phase === "reacting") setMood("celebrating");
+      else if(call.phase === "thinking") setMood("thinking");
+      else setMood("idle");
+    }
+  }
+
+  /* ============================================================
+     문법 체크 (말 중간엔 절대 말하지 않고, 요약에서만 사용)
+  ============================================================ */
+  var GRAMMAR_RULES = [
+    { re: /\bi\s+(happy|good|fine|hungry|sleepy|ready|busy|tired|excited|sad|angry|scared|bored|thirsty)\b/i,
+      repl: function(m){ return "I'm " + m[1]; },
+      tip: "‘I’ 뒤에는 ‘am’을 붙여요. I'm happy! 처럼 말해 봐!" },
+    { re: /\bi\s+want\s+(eat|play|go|sleep|drink|see|buy|watch|read)\b/i,
+      repl: function(m){ return "I want to " + m[1]; },
+      tip: "‘~하고 싶어’는 ‘I want to + 동사’로 말해요." },
+    { re: /\bmy name\s+(?!is\b)(jia|지아)\b/i,
+      repl: function(m){ return "My name is " + (m[1] === "지아" ? "지아" : cap(m[1].toLowerCase())); },
+      tip: "이름을 말할 땐 ‘My name is ~’라고 해요." },
+    { re: /\bi\s+have\s+(\d+)\s+years?\b/i,
+      repl: function(m){ return "I'm " + m[1] + " years old"; },
+      tip: "나이는 ‘I'm ~ years old’라고 말해요." }
+  ];
+  function grammarCheck(text){
+    for(var i = 0; i < GRAMMAR_RULES.length; i++){
+      var m = GRAMMAR_RULES[i].re.exec(text);
+      if(m){
+        var fixed = text.replace(m[0], GRAMMAR_RULES[i].repl(m));
+        return { better: cap(fixed), tip: GRAMMAR_RULES[i].tip };
+      }
+    }
+    return null;
+  }
+  function scoreReply(tnorm, reply){
+    var best = 0;
+    for(var i = 0; i < reply.alts.length; i++){
+      var s = similarity(tnorm, reply.alts[i]);
+      if(s > best) best = s;
+    }
+    return best;
+  }
+
+  /* ============================================================
+     통화 상태
+  ============================================================ */
+  var call = null;
+  var hint = { level: 0, data: { words: [], starter: "", replies: [] } };
+  var selectedChip = -1;
+  var curLine = { en: "", ko: "" };
+  var voiceShowKo = false;
+  var summaryCtx = null;
+  var recSeq = 0, activeRec = null, recognition = null;
+  var silenceTimer = null, idleTimer = null, micWaitTimer = null, callTimerId = null;
+  var micDenied = false;
+  var cameraStream = null, cameraOn = false;
+
+  function syncBodyLock(){
+    var locked = !$("callOverlay").hidden || !$("summaryOverlay").hidden || !$("settingsModal").hidden || !$("phraseModal").hidden;
+    document.body.classList.toggle("modal-open", locked);
+  }
+  function showToast(msg){
+    var t = $("toast"); if(!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+  function fmtTime(sec){
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function clearIdleTimer(){ if(idleTimer){ clearTimeout(idleTimer); idleTimer = null; } }
+  function clearSilenceTimer(){ if(silenceTimer){ clearTimeout(silenceTimer); silenceTimer = null; } }
+  function clearMicWait(){ if(micWaitTimer){ clearTimeout(micWaitTimer); micWaitTimer = null; } }
+  function clearAllTimers(){ clearIdleTimer(); clearSilenceTimer(); clearMicWait(); if(callTimerId){ clearInterval(callTimerId); callTimerId = null; } }
+
+  /* ============================================================
+     홈 렌더
+  ============================================================ */
+  function bestOf(id){ var c = state.completed[id]; return c && c.best ? c : null; }
+  function renderHome(){
+    $("totalStars").textContent = state.totalStars;
+    $("heroStars").textContent = state.totalStars;
+    $("completedCalls").textContent = state.completedCalls;
+    $("phraseCount").textContent = state.phrases.length;
+    $("heroPhrases").textContent = state.phrases.length;
+    var grid = $("scenarioGrid");
+    var html = "";
+    SCENARIOS.forEach(function(sc){
+      var done = state.completed[sc.id];
+      var max = sc.turns.length * 3;
+      var badge = done
+        ? '<span class="sc-badge done">✅ ' + (done.best || 0) + '/' + max + '</span>'
+        : '<span class="sc-badge">도전! ✨</span>';
+      var meta = sc.turns.length + '턴 수다 · ' + (done ? ((done.times || 1) + '번 완료') : '아직 안 해 봤어!');
+      html += '<button type="button" class="scenario-card" data-id="' + sc.id + '" style="--tint:' + sc.tint + '">' +
+        '<div class="sc-top"><span class="sc-emoji">' + sc.emoji + '</span>' + badge + '</div>' +
+        '<div class="sc-title">' + esc(sc.title) + '</div>' +
+        '<div class="sc-sub">' + esc(sc.en) + '</div>' +
+        '<div class="sc-meta">' + esc(meta) + '</div>' +
+        '</button>';
+    });
+    grid.innerHTML = html;
+    renderAiCard();
+  }
+  function renderAiCard(){
+    var box = $("aiCard"); if(!box) return;
+    var ready = !!(state.geminiKey && state.aiOn);
+    if(ready){
+      box.innerHTML = '<div class="ai-left"><div class="ai-emoji">🤖</div><div>' +
+        '<h3>AI 자유대화 — 미아랑 무슨 얘기든! 💬</h3>' +
+        '<p>Gemini 키가 준비됐어! 오늘 있었던 일, 좋아하는 것… 뭐든 영어로 수다 떨자. 통화를 끊으면 미아가 오늘의 표현을 정리해 줘.</p>' +
+        '</div></div><button type="button" class="ai-btn" id="btnAiCall">📹 AI 자유대화 시작</button>';
+    } else {
+      box.innerHTML = '<div class="ai-left"><div class="ai-emoji">🤖</div><div>' +
+        '<h3>AI 자유대화 (선택)</h3>' +
+        '<p>보호자가 설정에서 Gemini API 키를 넣으면, 정해진 대본 없이도 미아랑 자유롭게 영어 수다를 떨 수 있어요. 기본 화상 통화는 키 없이도 바로 돼!</p>' +
+        '</div></div><button type="button" class="ai-btn ghost" id="btnAiSetup">⚙️ 키 넣기</button>';
+    }
+    var b1 = $("btnAiCall"); if(b1) b1.addEventListener("click", function(){ startCallFlow(AI_SCENARIO); });
+    var b2 = $("btnAiSetup"); if(b2) b2.addEventListener("click", openSettings);
+  }
+
+  /* ============================================================
+     표현장 / 설정
+  ============================================================ */
+  function renderPhrasebook(){
+    var list = $("phraseList");
+    if(!state.phrases.length){
+      list.innerHTML = '<div class="empty">아직 저장한 표현이 없어요.<br>통화를 끝내면 <b>🌟 오늘 꼭 외울 한마디</b>를 표현장에 담을 수 있어요! 📒</div>';
+      return;
+    }
+    var html = "";
+    state.phrases.slice().reverse().forEach(function(p){
+      html += '<div class="phrase-item">' +
+        '<div class="phrase-top"><span class="phrase-emoji">' + esc(p.emoji || "🌟") + '</span><span class="phrase-title">' + esc(p.title || "") + '</span></div>' +
+        '<div class="phrase-en">' + esc(p.en) + '</div>' +
+        '<div class="phrase-ko">' + esc(p.ko || "") + '</div>' +
+        (p.tip ? '<div class="phrase-tip">' + esc(p.tip) + '</div>' : '') +
+        '<div class="phrase-actions">' +
+        '<button type="button" class="mini-btn" data-plisten="' + esc(p.en) + '">🔊 듣기</button>' +
+        '<button type="button" class="mini-btn" data-pslow="' + esc(p.en) + '">🐢 느리게</button>' +
+        '<button type="button" class="mini-btn danger" data-premove="' + esc(p.id) + '">🗑 빼기</button>' +
+        '</div></div>';
+    });
+    list.innerHTML = html;
+  }
+  function openPhrasebook(){
+    closeSettingsOnly();
+    renderPhrasebook();
+    $("phraseModal").hidden = false;
+    syncBodyLock();
+  }
+  function openSettings(){
+    refreshVoices();
+    $("setSound").checked = state.soundOn;
+    $("setKey").value = state.geminiKey;
+    $("setAiOn").checked = state.aiOn;
+    $("setPitch").value = state.voicePitch;
+    $("pitchVal").textContent = Number(state.voicePitch).toFixed(2);
+    fillVoiceSelect();
+    $("settingsModal").hidden = false;
+    syncBodyLock();
+    refreshVoices();
+  }
+  function closeModal(id){ var m = $(id); if(m) m.hidden = true; syncBodyLock(); }
+  function closeSettingsOnly(){ var m = $("settingsModal"); if(m) m.hidden = true; }
+  function fillVoiceSelect(){
+    var sel = $("setVoice"); if(!sel) return;
+    var all = listVoices(); if(all.length) allVoices = all; else all = allVoices;
+    var enUS = [], otherEn = [];
+    all.forEach(function(v){
+      var lang = (v.lang || "");
+      if(/^en[-_]US/i.test(lang)) enUS.push(v);
+      else if(/^en/i.test(lang)) otherEn.push(v);
+    });
+    function byName(a, b){ return (a.name || "").localeCompare(b.name || ""); }
+    enUS.sort(byName); otherEn.sort(byName);
+    var html = '<option value="">자동 추천 (또래 여자아이 톤)</option>';
+    if(enUS.length){
+      html += '<optgroup label="English (US) — 추천!">';
+      enUS.forEach(function(v){ html += '<option value="' + esc(v.name) + '">' + esc(v.name) + (v.localService ? ' · 기기 내장' : ' · 온라인') + '</option>'; });
+      html += '</optgroup>';
+    }
+    if(otherEn.length){
+      html += '<optgroup label="기타 영어 목소리">';
+      otherEn.forEach(function(v){ html += '<option value="' + esc(v.name) + '">' + esc(v.name) + ' (' + esc(v.lang) + ')' + (v.localService ? ' · 기기 내장' : '') + '</option>'; });
+      html += '</optgroup>';
+    }
+    sel.innerHTML = html;
+    sel.value = state.voiceName || "";
+    if(sel.value !== (state.voiceName || "")) sel.value = "";
+  }
+  function previewVoice(){
+    ensureAudio();
+    var name = $("setVoice").value || null;
+    var pitch = parseFloat($("setPitch").value);
+    if(isNaN(pitch)) pitch = 1.28;
+    var sample = "Hey Jia! It's Mia! Haha, that was super silly! Do you wanna hear about my puppy?";
+    speak(sample, { rate: 0.92, pitch: pitch, voiceName: name, preview: true });
+  }
+  function saveSettings(){
+    var key = $("setKey").value.trim();
+    var aiOn = $("setAiOn").checked;
+    if(aiOn && !key){
+      showToast("Gemini 키를 먼저 넣어야 AI 자유대화를 켤 수 있어요!");
+      aiOn = false; $("setAiOn").checked = false;
+    }
+    state.geminiKey = key; lsSet("gemini_key", key);
+    state.aiOn = aiOn; lsSet("ai_on", aiOn ? "1" : "0");
+    state.soundOn = $("setSound").checked; lsSet("sound_on", state.soundOn ? "1" : "0");
+    state.voiceName = $("setVoice").value || ""; lsSet("voice_name", state.voiceName);
+    var p = parseFloat($("setPitch").value);
+    if(isNaN(p)) p = 1.28;
+    p = Math.max(1.0, Math.min(1.45, p));
+    state.voicePitch = p; lsSet("voice_pitch", String(p));
+    closeModal("settingsModal");
+    renderHome();
+    showToast("설정을 저장했어요! 🔊");
+  }
+  function resetProgress(){
+    if(!window.confirm("모은 별, 통화 기록, 표현장을 모두 지울까? (목소리·AI 설정은 그대로 남아요)")) return;
+    ["total_stars", "completed", "completed_calls", "phrases"].forEach(function(k){
+      try{ localStorage.removeItem(LS + k); }catch(e){}
+    });
+    state.totalStars = 0; state.completed = {}; state.completedCalls = 0; state.phrases = [];
+    renderHome();
+    showToast("학습 기록을 지웠어요!");
+  }
+
+  /* ============================================================
+     카메라 (내 화상 PiP) — 100% 로컬
+  ============================================================ */
+  function updateCamUI(){
+    var btn = $("btnCam");
+    if(btn){
+      btn.textContent = cameraOn ? "📷 카메라 끄기 · 캐릭터만 보기" : "📷 내 카메라 켜기 · 화상 통화";
+      btn.classList.toggle("on", cameraOn);
+    }
+    var ph = $("pipPlaceholder"); if(ph) ph.hidden = cameraOn;
+    var v = $("selfVideo"); if(v) v.hidden = !cameraOn;
+    var pip = $("pipBox"); if(pip) pip.classList.toggle("on", cameraOn);
+    var vf = $("videoFrame"); if(vf) vf.classList.toggle("cam-on", cameraOn);
+  }
+  function stopCamera(){
+    if(cameraStream){
+      try{ cameraStream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+    }
+    cameraStream = null; cameraOn = false;
+    var v = $("selfVideo");
+    if(v){ try{ v.pause(); }catch(e){} try{ v.srcObject = null; }catch(e){} }
+    var pip = $("pipBox"); if(pip) pip.classList.remove("loading");
+    updateCamUI();
+  }
+  function toggleCamera(){
+    if(cameraOn){ stopCamera(); showToast("카메라를 껐어요. 캐릭터만 볼게요! 🎬"); return; }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      showToast("이 기기에서는 카메라를 쓸 수 없어요. 캐릭터만 보고 통화하자! 🎬");
+      return;
+    }
+    var pip = $("pipBox"); if(pip) pip.classList.add("loading");
+    ensureAudio();
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false })
+      .catch(function(err){
+        if(err && (err.name === "OverconstrainedError" || err.name === "NotFoundError" || err.name === "TypeError" || err.name === "ConstraintNotSatisfiedError")){
+          return navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        }
+        throw err;
+      })
+      .then(function(stream){
+        if(!call){ try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} if(pip) pip.classList.remove("loading"); return; }
+        cameraStream = stream; cameraOn = true;
+        var v = $("selfVideo");
+        if(v){ v.srcObject = stream; try{ var p = v.play(); if(p && p.catch) p.catch(function(){}); }catch(e){} }
+        if(pip) pip.classList.remove("loading");
+        updateCamUI();
+        sfx("pop");
+        showToast("내 카메라를 켰어요! 영상은 이 기기에서만 보여요 🔒");
+      }).catch(function(){
+        if(pip) pip.classList.remove("loading");
+        cameraOn = false; updateCamUI();
+        showToast("카메라를 켤 수 없어요. 괜찮아, 캐릭터만 보고 통화하자! 😊");
+      });
+  }
+
+  /* ============================================================
+     통화 시작/종료 흐름
+  ============================================================ */
+  function startCallFlow(sc){
+    ensureAudio(); stopTTS(); stopRing();
+    stopRecognitionIfAny();
+    clearAllTimers();
+    call = {
+      mode: sc.id === "ai" ? "ai" : "scenario",
+      scenario: sc,
+      turnIndex: 0, phase: "incoming",
+      starsEarned: 0, notes: [], results: [],
+      seconds: 0, history: [], aiTurns: 0
+    };
+    hint = { level: 0, data: { words: [], starter: "", replies: [] } };
+    selectedChip = -1; micDenied = false; voiceShowKo = false; curLine = { en: "", ko: "" };
+    $("callModeTag").textContent = sc.id === "ai" ? "🤖 AI 자유대화" : sc.emoji + " " + sc.title;
+    $("incomingLabel").textContent = sc.id === "ai" ? "📹 AI 친구 미아가 전화했어요!" : "📹 미아의 화상 전화가 왔어요!";
+    $("incomingSub").textContent = sc.id === "ai"
+      ? "미아랑 무슨 얘기든 자유롭게 영어로 수다 떨자! 💬"
+      : sc.emoji + " " + sc.title + " — 미아가 먼저 말을 걸어요!";
+    stopCamera();
+    $("incomingScreen").hidden = false;
+    $("activeScreen").hidden = true;
+    $("callOverlay").hidden = false;
+    syncBodyLock();
+    setMood("ringing");
+    $("btnMeaning").textContent = "💡 뜻 보기";
+    $("btnMeaning").classList.remove("on");
+    $("btnMeaning").setAttribute("aria-pressed", "false");
+    startRing();
+  }
+  function acceptCall(){
+    if(!call) return;
+    stopRing(); ensureAudio(); sfx("answer");
+    $("incomingScreen").hidden = true;
+    $("activeScreen").hidden = false;
+    call.seconds = 0;
+    $("callTimer").textContent = "00:00";
+    clearInterval(callTimerId);
+    callTimerId = setInterval(function(){
+      if(!call) return;
+      call.seconds += 1;
+      $("callTimer").textContent = fmtTime(call.seconds);
+    }, 1000);
+    call.phase = "waiting";
+    setPhaseUI("waiting");
+    setMood("idle");
+    if(call.mode === "ai") aiBegin(); else showTurn(0);
+  }
+  function declineCall(){
+    stopRing(); stopTTS(); clearAllTimers(); stopRecognitionIfAny(); stopCamera();
+    call = null;
+    $("callOverlay").hidden = true;
+    syncBodyLock();
+  }
+  function stopAllCallStuff(){
+    clearAllTimers(); stopRing(); stopTTS(); stopRecognitionIfAny(); stopCamera();
+    var s = $("activeScreen"); if(s) s.classList.remove("speaking");
+  }
+
+  /* ============================================================
+     턴 UI
+  ============================================================ */
+  function currentTurn(){
+    return (call && call.mode === "scenario") ? call.scenario.turns[call.turnIndex] : null;
+  }
+  function renderProgress(){
+    var el = $("progressDots");
+    if(!call){ el.innerHTML = ""; return; }
+    if(call.mode === "ai"){ el.innerHTML = '<span class="ai-dot">🤖 AI 자유대화</span>'; return; }
+    var n = call.scenario.turns.length, html = "";
+    for(var i = 0; i < n; i++){
+      var cls = i < call.turnIndex ? "done" : (i === call.turnIndex ? "cur" : "");
+      html += '<span class="pdot ' + cls + '"></span>';
+    }
+    el.innerHTML = html;
+  }
+  function setTutorLine(en, ko){
+    curLine = { en: en, ko: ko || "" };
+    $("tutorEn").textContent = en;
+    var koEl = $("tutorKo");
+    koEl.textContent = ko || "";
+    koEl.hidden = !(voiceShowKo && ko);
+    var b = $("tutorBubble");
+    b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+  }
+  function updateMeaningUI(){
+    var btn = $("btnMeaning");
+    btn.textContent = voiceShowKo ? "💡 뜻 숨기기" : "💡 뜻 보기";
+    btn.classList.toggle("on", voiceShowKo);
+    btn.setAttribute("aria-pressed", voiceShowKo ? "true" : "false");
+    $("tutorKo").hidden = !(voiceShowKo && !!curLine.ko);
+    $("replyChips").classList.toggle("show-ko", voiceShowKo);
+  }
+  function showNudge(text){
+    var n = $("nudge"); if(!n) return;
+    if(!text){ n.hidden = true; return; }
+    n.textContent = text;
+    n.hidden = false;
+    n.classList.remove("pop"); void n.offsetWidth; n.classList.add("pop");
+  }
+  function hideNudge(){ var n = $("nudge"); if(n) n.hidden = true; }
+  function resetMicVisual(){
+    $("btnMic").classList.remove("listening");
+    $("micLabel").textContent = "말하기";
+    $("btnDone").hidden = true;
+    if(call && call.phase === "waiting"){
+      $("listenStatus").textContent = (call.mode === "ai") ? "🎤 버튼을 누르고 영어로 말하거나, 아래 칸에 적어도 돼!" : "🎤 버튼을 누르고 영어로 대답해 봐!";
+      setMood("idle");
+    }
+  }
+  function resetTurnUI(){
+    hideNudge();
+    $("transcript").hidden = true; $("transcript").textContent = "";
+    $("feedback").hidden = true; $("fbStars").innerHTML = ""; $("fbMsg").textContent = "";
+    $("btnMic").disabled = false;
+    $("aiTyping").hidden = true;
+    $("aiTextRow").hidden = !(call && call.mode === "ai");
+    $("hintPanel").hidden = true;
+    $("hintWords").hidden = true; $("hintStarter").hidden = true; $("replyChips").hidden = true;
+    $("btnFallback").hidden = true;
+    ["btnHintWords", "btnHintStarter", "btnHintExample"].forEach(function(id){
+      var b = $(id); b.classList.remove("on"); b.disabled = false;
+    });
+    $("btnMic").classList.remove("listening");
+    $("micLabel").textContent = "말하기";
+    $("btnDone").hidden = true;
+    $("listenStatus").textContent = (call && call.mode === "ai")
+      ? "🎤 버튼을 누르고 영어로 말하거나, 아래 칸에 적어도 돼!"
+      : "🎤 버튼을 누르고 영어로 대답해 봐!";
+    $("replyChips").classList.toggle("show-ko", voiceShowKo);
+    $("activeScreen").classList.remove("speaking");
+  }
+  function setPhaseUI(phase){
+    $("activeScreen").setAttribute("data-phase", phase);
+    $("feedback").hidden = (phase !== "reacting");
+    $("btnMic").disabled = (phase === "reacting" || phase === "thinking");
+    if(phase === "thinking") $("aiTyping").hidden = false;
+  }
+  function setHintData(data){
+    hint = {
+      level: 0,
+      data: {
+        words: (data.words || []).slice(),
+        starter: data.starter || "",
+        replies: (data.replies || []).map(function(r){
+          return (typeof r === "string") ? { en: r, ko: "" } : { en: r.en, ko: r.ko || "" };
+        })
+      }
+    };
+    selectedChip = -1;
+    $("hintPanel").hidden = true;
+    $("hintWords").innerHTML = hint.data.words.map(function(w){ return '<span class="word-chip">' + esc(w) + '</span>'; }).join("");
+    $("hintStarter").textContent = hint.data.starter || "";
+    $("replyChips").innerHTML = hint.data.replies.map(function(r, i){
+      return '<button type="button" class="reply-chip" data-chip="' + i + '">' +
+        '<span class="chip-en">' + esc(r.en) + '</span>' +
+        (r.ko ? '<span class="chip-ko">' + esc(r.ko) + '</span>' : '') +
+        '</button>';
+    }).join("");
+    $("replyChips").classList.toggle("show-ko", voiceShowKo);
+    $("hintWords").hidden = !hint.data.words.length;
+    $("hintStarter").hidden = !hint.data.starter;
+    $("replyChips").hidden = !hint.data.replies.length;
+    $("btnHintWords").disabled = !hint.data.words.length;
+    $("btnHintStarter").disabled = !hint.data.starter;
+    $("btnHintExample").disabled = !hint.data.replies.length;
+  }
+  function revealHint(level){
+    if(!call) return;
+    if(hint.level >= level) return;
+    hint.level = level;
+    $("hintPanel").hidden = false;
+    if(level >= 1){
+      $("hintWords").hidden = !hint.data.words.length;
+      $("btnHintWords").classList.add("on");
+    }
+    if(level >= 2){
+      $("hintStarter").hidden = !hint.data.starter;
+      $("btnHintStarter").classList.add("on");
+    }
+    if(level >= 3){
+      $("replyChips").hidden = !hint.data.replies.length;
+      $("btnHintExample").classList.add("on");
+      $("btnFallback").hidden = !(call.mode === "scenario" && hint.data.replies.length);
+    }
+    sfx("pop");
+    clearIdleTimer(); hideNudge(); resetIdleTimer();
+  }
+  function resetIdleTimer(){
+    clearIdleTimer();
+    if(!call || call.phase !== "waiting") return;
+    var c = call;
+    idleTimer = setTimeout(function(){
+      if(call !== c || call.phase !== "waiting") return;
+      var msg;
+      var turn = currentTurn();
+      if(turn && turn.nudge){ msg = turn.nudge; }
+      else {
+        var w = hint.data.words && hint.data.words[0];
+        msg = w ? ("천천히 생각해도 돼! 😊 ‘" + w + "’ 넣어서 말해 볼까?") : "천천히 생각해도 돼! 😊 힌트 버튼을 눌러 봐도 좋아!";
+      }
+      showNudge(msg);
+    }, 15000);
+  }
+  function onTutorDone(){
+    if(!call) return;
+    resetIdleTimer();
+  }
+  function showTurn(i){
+    var c = call; if(!c) return;
+    c.turnIndex = i;
+    var turn = c.scenario.turns[i];
+    resetTurnUI();
+    renderProgress();
+    setTutorLine(turn.tutor, turn.ko);
+    setHintData({ words: turn.words, starter: turn.starter, replies: turn.replies });
+    updateMeaningUI();
+    c.phase = "waiting";
+    setPhaseUI("waiting");
+    setMood("speaking");
+    var idx = i;
+    speak(turn.tutor, { rate: 0.92, onend: function(){
+      if(call === c && call.turnIndex === idx && call.phase === "waiting") onTutorDone();
+    }});
+  }
+
+  /* ============================================================
+     음성 인식 (끊지 않고 기다려 주기)
+  ============================================================ */
+  function stopRecognitionIfAny(){
+    activeRec = null;
+    clearSilenceTimer(); clearMicWait();
+    if(recognition){
+      var r = recognition; recognition = null;
+      try{ if(r.abort) r.abort(); else r.stop(); }catch(e){}
+    }
+    var bm = $("btnMic"); if(bm) bm.classList.remove("listening");
+    var ml = $("micLabel"); if(ml) ml.textContent = "말하기";
+    var bd = $("btnDone"); if(bd) bd.hidden = true;
+  }
+  /* 말 중간에 끊지 않기: 4.2초 조용하면 자동 전송, 브라우저가 먼저 끝내도 계속 다시 듣기 */
+  function resetSilenceTimerFor(session){
+    clearSilenceTimer();
+    silenceTimer = setTimeout(function(){
+      if(activeRec !== session) return;
+      session.silenceDone = true;
+      if(recognition){ try{ recognition.stop(); }catch(e){} }
+      else { finalizeRecognition(session, call); }
+    }, 4200);
+  }
+  function combinedTranscript(session){
+    var joined = ((session.accumFinal || "") + " " + (session.finText || "") + " " + (session.intmText || "")).replace(/\s+/g, " ").trim();
+    return joined || (session.latest || "").trim();
+  }
+  function finalizeRecognition(session, c){
+    if(activeRec !== session) return;
+    activeRec = null;
+    clearSilenceTimer(); clearMicWait();
+    if(!call || call !== c){ recognition = null; return; }
+    recognition = null;
+    var text = combinedTranscript(session);
+    c.phase = "waiting";
+    setPhaseUI("waiting");
+    resetMicVisual();
+    if(session.denied){ handleMicUnavailable("denied"); return; }
+    if(text){
+      if(c.mode === "ai") aiHandleTranscript(text); else evaluateTranscript(text);
+      return;
+    }
+    handleNoSpeech();
+  }
+  function launchRecognition(session, c, SR){
+    var r;
+    try{ r = new SR(); }catch(e){
+      activeRec = null; recognition = null;
+      if(c.phase === "listening"){ c.phase = "waiting"; setPhaseUI("waiting"); resetMicVisual(); }
+      handleMicUnavailable("error"); return;
+    }
+    recognition = r;
+    r.lang = "en-US";
+    r.continuous = true;
+    r.interimResults = true;
+    r.maxAlternatives = 3;
+    r.onresult = function(ev){
+      if(activeRec !== session) return;
+      var fin = "", intm = "";
+      for(var i = 0; i < ev.results.length; i++){
+        var res = ev.results[i];
+        var t = res[0] ? res[0].transcript : "";
+        if(res.isFinal) fin += t + " "; else intm += t + " ";
+      }
+      session.finText = fin.trim();
+      session.intmText = intm.trim();
+      if(session.finText || session.intmText) session.hasSpeech = true;
+      var all = ((session.accumFinal || "") + " " + session.finText + " " + session.intmText).replace(/\s+/g, " ").trim();
+      if(all){
+        session.latest = all;
+        var trEl = $("transcript");
+        if(trEl){ trEl.hidden = false; trEl.textContent = "\u201C" + all + "\u201D"; }
+        resetSilenceTimerFor(session);
+      }
+    };
+    r.onerror = function(ev){
+      if(activeRec !== session) return;
+      var err = (ev && ev.error) ? ev.error : "";
+      if(err === "not-allowed" || err === "service-not-allowed" || err === "audio-capture") session.denied = true;
+      else if(err === "no-speech") session.noSpeech = true;
+      else if(err === "aborted"){ /* 무시 */ }
+      else { session.errored = true; }
+    };
+    r.onend = function(){
+      if(activeRec !== session) return;
+      if(recognition === r) recognition = null;
+      if(!call || call !== c){ activeRec = null; clearSilenceTimer(); clearMicWait(); return; }
+      // 지금까지 들은 말은 이어 붙이고, 잠깐 멈췄다고 바로 끝내지 않는다
+      session.accumFinal = ((session.accumFinal || "") + " " + (session.finText || "")).replace(/\s+/g, " ").trim();
+      session.finText = ""; session.intmText = "";
+      var shouldFinish = session.manual || session.silenceDone || !session.hasSpeech || session.restarts >= 5;
+      if(!shouldFinish){
+        session.restarts += 1;
+        launchRecognition(session, c, SR);
+        return;
+      }
+      finalizeRecognition(session, c);
+    };
+    try{ r.start(); }catch(e){
+      if(session.hasSpeech && combinedTranscript(session)){
+        if(activeRec === session) finalizeRecognition(session, c);
+      } else {
+        activeRec = null; recognition = null;
+        if(c.phase === "listening"){ c.phase = "waiting"; setPhaseUI("waiting"); resetMicVisual(); }
+        handleMicUnavailable("start-failed");
+      }
+      return;
+    }
+    clearMicWait();
+    micWaitTimer = setTimeout(function(){
+      if(activeRec === session && !session.hasSpeech){
+        showNudge("천천히 생각해도 돼! 😊 준비되면 영어로 말해 봐. 마이크는 계속 듣고 있어!");
+      }
+    }, 9000);
+  }
+  function startListening(){
+    if(!call || call.phase !== "waiting") return;
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){ handleMicUnavailable("unsupported"); return; }
+    stopTTS(); clearIdleTimer(); hideNudge(); clearSilenceTimer(); clearMicWait();
+    var c = call;
+    c.phase = "listening";
+    setPhaseUI("listening");
+    setMood("listening");
+    $("btnMic").classList.add("listening");
+    $("micLabel").textContent = "듣는 중…";
+    $("btnDone").hidden = false;
+    $("listenStatus").textContent = "👂 듣고 있어요! 천천히 말해도 돼. 다 말하면 ‘다 말했어요!’를 눌러 줘!";
+    $("transcript").hidden = false; $("transcript").textContent = "…";
+    var session = {
+      id: ++recSeq, accumFinal: "", finText: "", intmText: "", latest: "",
+      hasSpeech: false, denied: false, noSpeech: false, errored: false,
+      manual: false, silenceDone: false, restarts: 0
+    };
+    activeRec = session;
+    launchRecognition(session, c, SR);
+  }
+  function finishListening(){
+    if(activeRec) activeRec.manual = true;
+    clearSilenceTimer();
+    if(recognition){ try{ recognition.stop(); }catch(e){} }
+    else if(activeRec){ finalizeRecognition(activeRec, call); }
+  }
+  function handleNoSpeech(){
+    if(!call) return;
+    call.phase = "waiting";
+    setPhaseUI("waiting");
+    resetMicVisual();
+    sfx("boing");
+    showNudge("앗, 잘 안 들렸나 봐! 😅 다시 한 번 말해 볼까? 원하면 ‘예시 답’을 눌러 따라 말해도 돼!");
+    $("listenStatus").textContent = "🎤 다시 도전해도 좋아! 천천히 말해도 돼 😊";
+    resetIdleTimer();
+  }
+  function handleMicUnavailable(kind){
+    if(!call) return;
+    micDenied = true;
+    call.phase = "waiting";
+    setPhaseUI("waiting");
+    resetMicVisual();
+    revealHint(1); revealHint(2); revealHint(3);
+    if(call.mode === "ai") $("aiTextRow").hidden = false;
+    sfx("boing");
+    showNudge("마이크를 쓸 수 없어요. 괜찮아! 💛 ‘예시 답’을 눌러 듣고, ‘따라 말했어요!’를 눌러 계속해요!" +
+      (call.mode === "ai" ? " 아래 칸에 영어로 적어 보내도 돼!" : ""));
+    $("listenStatus").textContent = "🎤 마이크 없이도 계속할 수 있어!";
+    resetIdleTimer();
+  }
+
+  /* ============================================================
+     답 평가 (말 중엔 절대 교정하지 않음 · 조용히 note에 기록)
+  ============================================================ */
+  function evaluateTranscript(raw){
+    var c = call; if(!c || c.mode !== "scenario") return;
+    if(c.phase === "reacting") return;
+    clearIdleTimer(); clearMicWait(); hideNudge(); stopRecognitionIfAny();
+    var text = String(raw || "").trim();
+    if(!text){ handleNoSpeech(); return; }
+    var turn = c.scenario.turns[c.turnIndex];
+    var tnorm = norm(text);
+    var bestIdx = 0, bestScore = -1;
+    for(var i = 0; i < turn.replies.length; i++){
+      var sc = scoreReply(tnorm, turn.replies[i]);
+      if(sc > bestScore){ bestScore = sc; bestIdx = i; }
+    }
+    var reply = turn.replies[bestIdx];
+    var stars = bestScore >= 0.82 ? 3 : (bestScore >= 0.55 ? 2 : 1);
+    // 조용히 메모: 지아가 한 말 vs 더 자연스러운 표현
+    if(tnorm !== norm(reply.en)){
+      var g = grammarCheck(text);
+      var better, tip;
+      if(g && norm(g.better) !== tnorm){ better = g.better; tip = g.tip; }
+      else { better = reply.en; tip = "이렇게 말하면 더 자연스러워: \u201C" + reply.en + "\u201D (" + reply.ko + ")"; }
+      if(norm(better) !== tnorm){
+        c.notes.push({ said: text, better: better, tip: tip });
+      }
+    }
+    addStars(stars);
+    c.starsEarned += stars;
+    c.results.push({ turn: c.turnIndex, said: text, stars: stars, reply: reply.en });
+    var msg = stars === 3 ? "⭐️⭐️⭐️ 완벽해! 지아야, 진짜 영어 친구 같다! 😆"
+      : stars === 2 ? "⭐️⭐️ 좋아! 아주 잘 통했어! 😄"
+      : "⭐️ 용기 대단해! 말해 줘서 고마워! 🥰";
+    var isLast = (c.turnIndex + 1 >= c.scenario.turns.length);
+    showReaction(turn.react, turn.reactKo, stars, msg, isLast ? "통화 마무리 🎉" : "다음 →");
+  }
+  function submitFallback(){
+    var c = call; if(!c || c.mode !== "scenario" || c.phase !== "waiting") return;
+    var turn = c.scenario.turns[c.turnIndex];
+    var idx = selectedChip >= 0 ? selectedChip : 0;
+    var reply = turn.replies[idx] || turn.replies[0];
+    clearIdleTimer(); clearMicWait(); hideNudge(); stopRecognitionIfAny();
+    var stars = 2;
+    addStars(stars);
+    c.starsEarned += stars;
+    c.results.push({ turn: c.turnIndex, said: "(따라 말했어요)", stars: stars, reply: reply.en });
+    var isLast = (c.turnIndex + 1 >= c.scenario.turns.length);
+    showReaction(turn.react, turn.reactKo, stars, "따라 말했어! 목소리 내서 직접 말하면 별을 3개 받을 수 있어! 😄", isLast ? "통화 마무리 🎉" : "다음 →");
+  }
+  function showReaction(reactEn, reactKo, stars, msg, nextLabel){
+    var c = call; if(!c) return;
+    c.phase = "reacting";
+    setPhaseUI("reacting");
+    hideNudge();
+    resetMicVisual();
+    setMood("celebrating");
+    var starHtml = "";
+    for(var i = 0; i < 3; i++){
+      starHtml += (i < stars) ? '<span class="star on">⭐</span>' : '<span class="star">☆</span>';
+    }
+    $("fbStars").innerHTML = starHtml;
+    $("fbMsg").textContent = msg;
+    $("btnNext").textContent = nextLabel || "다음 →";
+    setTutorLine(reactEn, reactKo);
+    if(stars >= 3) sfx("star"); else sfx("ding");
+    speak(reactEn, { rate: 0.92 });
+    try{ $("btnNext").focus({ preventScroll: true }); }catch(e){}
+  }
+  function nextTurn(){
+    var c = call; if(!c || c.phase !== "reacting" || c.mode !== "scenario") return;
+    stopTTS();
+    if(c.turnIndex + 1 < c.scenario.turns.length){ showTurn(c.turnIndex + 1); }
+    else { finishScenarioCall(true); }
+  }
+  function hangUp(){
+    if(!call) return;
+    var c = call;
+    if(c.mode === "scenario"){
+      var completed = (c.phase === "reacting" && c.turnIndex + 1 >= c.scenario.turns.length);
+      finishScenarioCall(completed);
+    } else {
+      finishAiCall();
+    }
+  }
+  function dedupeNotes(notes){
+    var seen = {}, out = [];
+    (notes || []).forEach(function(n){
+      var k = norm(n.said) + "|" + norm(n.better);
+      if(seen[k]) return;
+      seen[k] = true; out.push(n);
+    });
+    return out;
+  }
+  function finishScenarioCall(completed){
+    var c = call; if(!c) return;
+    stopAllCallStuff();
+    call = null;
+    $("callOverlay").hidden = true;
+    sfx("bye");
+    var sc = c.scenario;
+    if(completed){
+      state.completedCalls += 1; lsSet("completed_calls", String(state.completedCalls));
+      var prev = state.completed[sc.id] || { best: 0, max: sc.turns.length * 3, times: 0 };
+      prev.best = Math.max(prev.best || 0, c.starsEarned);
+      prev.max = sc.turns.length * 3;
+      prev.times = (prev.times || 0) + 1;
+      prev.lastAt = Date.now();
+      state.completed[sc.id] = prev;
+      lsSet("completed", JSON.stringify(state.completed));
+    }
+    renderHome();
+    var must = {
+      id: sc.id + "|" + sc.must.en, scenarioId: sc.id, emoji: sc.emoji, title: sc.title,
+      en: sc.must.en, ko: sc.must.ko, tip: sc.must.tip, savedAt: Date.now()
+    };
+    showSummary({
+      emoji: sc.emoji, title: sc.title, completed: completed,
+      starsEarned: c.starsEarned, maxStars: sc.turns.length * 3,
+      notes: dedupeNotes(c.notes), must: must, againId: sc.id, aiMessage: ""
+    });
+  }
+
+  /* ============================================================
+     요약 화면
+  ============================================================ */
+  function spawnConfetti(){
+    var layer = $("confettiLayer"); if(!layer) return;
+    layer.innerHTML = "";
+    var emojis = ["⭐", "✨", "🎉", "💜", "🩷", "🎈", "🌟"];
+    for(var i = 0; i < 34; i++){
+      var sp = document.createElement("span");
+      sp.className = "confetti";
+      sp.textContent = emojis[i % emojis.length];
+      sp.style.left = (Math.random() * 96) + "%";
+      sp.style.fontSize = (16 + Math.random() * 14) + "px";
+      sp.style.animationDelay = (Math.random() * 0.9) + "s";
+      sp.style.animationDuration = (2.7 + Math.random() * 1.6) + "s";
+      layer.appendChild(sp);
+    }
+    setTimeout(function(){ if(layer) layer.innerHTML = ""; }, 5200);
+  }
+  function showSummary(info){
+    $("summaryLoading").hidden = true;
+    $("summaryContent").hidden = false;
+    $("summaryEmoji").textContent = info.completed ? "🎉" : "💛";
+    $("summaryTitle").textContent = info.completed ? "통화 완료! 수고했어, 지아야!" : "통화 끝! 여기까지 한 것도 대단해! 💛";
+    $("summarySub").textContent = info.completed
+      ? info.title + " 통화를 끝까지 해냈어!"
+      : info.title + " — 하고 싶을 때 언제든 다시 전화해!";
+    $("sumStars").textContent = "⭐ " + info.starsEarned + (info.maxStars ? (" / " + info.maxStars) : "") + "개";
+    $("sumTotal").textContent = "⭐ " + state.totalStars + "개";
+    var aiMsg = $("sumAiMessage");
+    if(info.aiMessage && String(info.aiMessage).trim()){ aiMsg.hidden = false; aiMsg.textContent = "💌 " + String(info.aiMessage).trim(); }
+    else aiMsg.hidden = true;
+
+    var notesEl = $("notesList");
+    if(!info.notes || !info.notes.length){
+      notesEl.innerHTML = '<div class="notes-perfect">오늘 말 흐름이 너무 좋았어! 고칠 데가 하나도 없었어 👏✨</div>';
+    } else {
+      notesEl.innerHTML = info.notes.map(function(n, i){
+        return '<div class="note-item">' +
+          '<div class="note-row said"><span class="note-tag">🗣️ 지아</span><span class="note-text">\u201C' + esc(n.said) + '\u201D</span></div>' +
+          '<div class="note-row better"><span class="note-tag">✨ 이렇게</span><span class="note-text">\u201C' + esc(n.better) + '\u201D</span></div>' +
+          (n.tip ? '<div class="note-tip">' + esc(n.tip) + '</div>' : '') +
+          '<button type="button" class="note-listen" data-note="' + i + '">🔊 들어보기</button>' +
+          '</div>';
+      }).join("");
+    }
+    summaryCtx = { notes: info.notes || [], must: info.must, againId: info.againId };
+    $("mustEn").textContent = info.must.en;
+    $("mustKo").textContent = info.must.ko || "";
+    $("mustTip").textContent = info.must.tip || "";
+    updateMustSaveBtn();
+    $("btnAgain").textContent = info.againId === "ai" ? "📹 AI 자유대화 다시 하기" : "🔁 한 번 더 전화하기";
+    $("summaryOverlay").hidden = false;
+    $("summaryOverlay").scrollTop = 0;
+    syncBodyLock();
+    if(info.completed) spawnConfetti();
+  }
+  function updateMustSaveBtn(){
+    if(!summaryCtx) return;
+    var saved = isPhraseSaved(summaryCtx.must.id);
+    var btn = $("mustSave");
+    btn.textContent = saved ? "외웠어요! ✅ (표현장에 저장됨)" : "외웠어요! ⭐";
+    btn.classList.toggle("on", saved);
+  }
+  function toggleMustSave(){
+    if(!summaryCtx) return;
+    var m = summaryCtx.must;
+    if(isPhraseSaved(m.id)){
+      removePhrase(m.id);
+      showToast("표현장에서 뺐어요.");
+    } else {
+      addPhrase({
+        id: m.id, scenarioId: m.scenarioId || "", emoji: m.emoji || "🌟", title: m.title || "",
+        en: m.en, ko: m.ko || "", tip: m.tip || "", savedAt: Date.now()
+      });
+      sfx("star");
+      showToast("내 영어 표현장에 저장했어! 📒");
+    }
+    updateMustSaveBtn();
+    renderHome();
+  }
+
+  /* ============================================================
+     AI 자유대화 (Gemini · 선택)
+  ============================================================ */
+  var GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
+  function aiSystemPrompt(){
+    return [
+      "You are Mia, a super fun, warm, curious 8-year-old girl friend who lives abroad and loves chatting in English with Jia, a Korean 2nd grader (about 8 years old).",
+      "Talk like a silly, cheerful kid buddy — NOT a teacher. Use casual contractions, playful exclamations (\"Ooh, yum!\", \"No way, me too!\", \"Haha, silly me!\"), emojis, and very easy elementary-school words.",
+      "Keep each turn short: 1–2 simple sentences, then one easy follow-up question.",
+      "NEVER interrupt, rush, or correct Jia's grammar or word mistakes during the conversation. Never say 'wrong', '틀렸어', or 'say it correctly'. Always respond warmly to what she means and keep the chat flowing.",
+      "If Jia seems stuck or gives a very short answer, gently encourage her with 1–3 easy word hints, then a sentence starter, then one simple example sentence she could try.",
+      "Silently keep track of small mistakes she makes so you can summarize them gently at the end of the call.",
+      "Keep everything safe and age-appropriate for an 8-year-old. Gently steer away from unsafe topics.",
+      "For a normal chat turn, return ONLY valid JSON with this exact shape: {\"reply\": \"your 1–2 sentence English reply + a simple question\", \"ko\": \"natural Korean meaning of reply\", \"wordHints\": [\"1-3 easy English words Jia could use\"], \"starter\": \"short sentence starter with ___\", \"example\": \"one simple example answer Jia could say\"}.",
+      "When you receive the message \"__END_CALL__\", do not continue chatting. Return ONLY valid JSON with this exact shape: {\"message\": \"warm, encouraging Korean message for Jia (1–2 sentences)\", \"notes\": [ {\"said\": \"what Jia said with a small mistake\", \"better\": \"a natural friend-like way to say it\", \"tip\": \"short gentle Korean tip\"} ], \"must\": {\"en\": \"one must-remember useful English expression tied to today's chat\", \"ko\": \"Korean meaning\", \"tip\": \"short Korean pronunciation/usage tip\"} }. notes: at most 4 items, empty array if she did great."
+    ].join("\n");
+  }
+  function parseJsonLoose(txt){
+    var s = String(txt || "").trim();
+    s = s.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "").trim();
+    try{ return JSON.parse(s); }catch(e){}
+    var a = s.indexOf("{"), b = s.lastIndexOf("}");
+    if(a >= 0 && b > a){
+      try{ return JSON.parse(s.slice(a, b + 1)); }catch(e2){}
+    }
+    return null;
+  }
+  function geminiGenerate(contents, systemText){
+    var key = state.geminiKey;
+    if(!key) return Promise.reject(new Error("no-key"));
+    function attempt(i){
+      var model = GEMINI_MODELS[i] || GEMINI_MODELS[GEMINI_MODELS.length - 1];
+      var url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key);
+      var body = {
+        system_instruction: { parts: [{ text: systemText }] },
+        contents: contents,
+        generationConfig: { temperature: 0.9, maxOutputTokens: 700, responseMimeType: "application/json" }
+      };
+      return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function(res){
+          if(res.ok) return res.json();
+          return res.text().then(function(t){
+            var err = new Error("HTTP " + res.status + " " + String(t || "").slice(0, 160));
+            err.status = res.status;
+            throw err;
+          });
+        })
+        .catch(function(err){
+          if(err && (err.status === 404 || err.status === 400) && i + 1 < GEMINI_MODELS.length){
+            return attempt(i + 1);
+          }
+          throw err;
+        });
+    }
+    return attempt(0).then(function(j){
+      var parts = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts;
+      var txt = "";
+      if(parts){ for(var k = 0; k < parts.length; k++){ if(parts[k].text) txt += parts[k].text; } }
+      if(!txt) throw new Error("empty");
+      return txt;
+    });
+  }
+  function aiAsk(userText){
+    var c = call; if(!c) return Promise.reject(new Error("no-call"));
+    var contents = c.history.slice();
+    contents.push({ role: "user", parts: [{ text: userText }] });
+    return geminiGenerate(contents, aiSystemPrompt()).then(function(txt){
+      var obj = parseJsonLoose(txt);
+      if(!obj || typeof obj !== "object"){ obj = { reply: String(txt || "").trim(), ko: "", wordHints: [], starter: "", example: "" }; }
+      return obj;
+    });
+  }
+  function aiBegin(){
+    var c = call; if(!c) return;
+    c.phase = "waiting"; c.history = []; c.aiTurns = 0;
+    resetTurnUI();
+    renderProgress();
+    $("aiTextRow").hidden = false;
+    var opener = "Hey Jia! It's Mia! 📹 I'm SO happy you called! What do you wanna talk about today?";
+    setTutorLine(opener, "안녕 지아! 나 미아야! 📹 전화해 줘서 완전 신나! 오늘 무슨 얘기 하고 싶어?");
+    setHintData({
+      words: ["my day", "animals", "food", "games"],
+      starter: "I want to talk about ____.",
+      replies: [
+        { en: "I want to talk about my day.", ko: "오늘 하루 얘기할래!" },
+        { en: "Let's talk about animals!", ko: "동물 얘기하자!" },
+        { en: "I want to talk about games.", ko: "게임 얘기하고 싶어!" }
+      ]
+    });
+    updateMeaningUI();
+    setPhaseUI("waiting");
+    setMood("speaking");
+    speak(opener, { rate: 0.92, onend: function(){ if(call === c && call.phase === "waiting") onTutorDone(); } });
+  }
+  function aiSendText(){
+    if(!call || call.mode !== "ai" || call.phase !== "waiting") return;
+    var inp = $("aiTextInput");
+    var t = (inp.value || "").trim();
+    if(!t){ showNudge("영어로 한 마디 적어 보거나, 🎤 버튼으로 말해 봐! 😊"); return; }
+    inp.value = "";
+    stopTTS(); clearIdleTimer(); hideNudge(); stopRecognitionIfAny();
+    aiHandleTranscript(t);
+  }
+  function aiHandleTranscript(raw){
+    var c = call; if(!c || c.mode !== "ai") return;
+    var text = String(raw || "").trim();
+    if(!text){ handleNoSpeech(); return; }
+    clearIdleTimer(); clearSilenceTimer(); clearMicWait(); hideNudge(); stopRecognitionIfAny();
+    c.phase = "thinking";
+    setPhaseUI("thinking");
+    setMood("thinking");
+    $("aiTyping").hidden = false;
+    $("transcript").hidden = false;
+    $("transcript").textContent = "🗣️ 지아: \u201C" + text + "\u201D";
+    $("listenStatus").textContent = "💭 미아가 지아 말을 듣고 있어…";
+    aiAsk(text).then(function(res){
+      if(call !== c) return;
+      c.history.push({ role: "user", parts: [{ text: text }] });
+      var reply = String(res.reply || "Haha, cool! Tell me more! 😄").trim();
+      c.history.push({ role: "model", parts: [{ text: reply }] });
+      addStars(1); c.starsEarned += 1; c.aiTurns += 1;
+      sfx("ding");
+      var words = Array.isArray(res.wordHints) ? res.wordHints.slice(0, 3).map(function(w){ return String(w); }) : [];
+      var ex = res.example ? String(res.example) : "";
+      resetTurnUI();
+      setTutorLine(reply, res.ko ? String(res.ko) : "");
+      setHintData({ words: words, starter: res.starter ? String(res.starter) : "", replies: ex ? [{ en: ex, ko: "" }] : [] });
+      updateMeaningUI();
+      c.phase = "waiting";
+      setPhaseUI("waiting");
+      setMood("speaking");
+      speak(reply, { rate: 0.92, onend: function(){ if(call === c && call.phase === "waiting") onTutorDone(); } });
+      resetIdleTimer();
+    }).catch(function(err){
+      if(call !== c) return;
+      $("aiTyping").hidden = true;
+      c.phase = "waiting";
+      setPhaseUI("waiting"); setMood("idle");
+      sfx("boing");
+      var msg = (err && err.message === "no-key")
+        ? "설정에서 Gemini 키를 먼저 넣어 줘!"
+        : "앗, 미아가 잠깐 딴생각했나 봐! 😅 다시 한 번 말해 볼까?";
+      showNudge(msg);
+      $("listenStatus").textContent = "🎤 다시 도전해 봐! (마이크 또는 아래 입력칸)";
+      resetIdleTimer();
+    });
+  }
+  function aiMustFromDefault(){
+    return { id: "ai|" + AI_MUST_DEFAULT.en, scenarioId: "ai", emoji: "🤖", title: "AI 자유대화", en: AI_MUST_DEFAULT.en, ko: AI_MUST_DEFAULT.ko, tip: AI_MUST_DEFAULT.tip, savedAt: Date.now() };
+  }
+  function finishAiCall(){
+    var c = call; if(!c) return;
+    stopAllCallStuff();
+    call = null;
+    $("callOverlay").hidden = true;
+    sfx("bye");
+    var hadTurns = c.aiTurns > 0;
+    if(hadTurns){
+      state.completedCalls += 1; lsSet("completed_calls", String(state.completedCalls));
+      var prev = state.completed["ai"] || { best: 0, max: 0, times: 0 };
+      prev.best = (prev.best || 0) + c.starsEarned;
+      prev.times = (prev.times || 0) + 1;
+      prev.lastAt = Date.now();
+      state.completed["ai"] = prev;
+      lsSet("completed", JSON.stringify(state.completed));
+    }
+    renderHome();
+    $("summaryContent").hidden = true;
+    $("summaryLoading").hidden = false;
+    $("summaryOverlay").hidden = false;
+    $("summaryOverlay").scrollTop = 0;
+    syncBodyLock();
+    if(!state.geminiKey || !hadTurns){
+      showSummary({
+        emoji: "🤖", title: "AI 자유대화", completed: hadTurns, starsEarned: c.starsEarned, maxStars: null,
+        notes: [], must: aiMustFromDefault(), againId: "ai",
+        aiMessage: hadTurns ? "오늘도 재밌게 수다 떨었어! 다음에 또 놀자! 😄" : "다음엔 미아랑 더 많이 얘기해 보자! 😊"
+      });
+      return;
+    }
+    var contents = c.history.slice();
+    contents.push({ role: "user", parts: [{ text: "__END_CALL__" }] });
+    geminiGenerate(contents, aiSystemPrompt()).then(function(txt){
+      var obj = parseJsonLoose(txt) || {};
+      var notes = [];
+      if(Array.isArray(obj.notes)){
+        notes = obj.notes.filter(function(n){ return n && n.said && n.better; }).slice(0, 4).map(function(n){
+          return { said: String(n.said), better: String(n.better), tip: n.tip ? String(n.tip) : "" };
+        });
+      }
+      var mu = (obj.must && obj.must.en) ? obj.must : AI_MUST_DEFAULT;
+      var must = {
+        id: "ai|" + mu.en, scenarioId: "ai", emoji: "🤖", title: "AI 자유대화",
+        en: String(mu.en), ko: String(mu.ko || ""), tip: String(mu.tip || ""), savedAt: Date.now()
+      };
+      showSummary({
+        emoji: "🤖", title: "AI 자유대화", completed: true, starsEarned: c.starsEarned, maxStars: null,
+        notes: notes, must: must, againId: "ai", aiMessage: obj.message ? String(obj.message) : ""
+      });
+    }).catch(function(){
+      showSummary({
+        emoji: "🤖", title: "AI 자유대화", completed: hadTurns, starsEarned: c.starsEarned, maxStars: null,
+        notes: [], must: aiMustFromDefault(), againId: "ai",
+        aiMessage: "오늘 수다 정리는 잠깐 쉬었지만, 지아는 정말 잘 말했어! 😄"
+      });
+    });
+  }
+
+  /* ============================================================
+     이벤트 연결
+  ============================================================ */
+  function bindEvents(){
+    // 홈
+    $("scenarioGrid").addEventListener("click", function(e){
+      var card = e.target.closest ? e.target.closest(".scenario-card") : null;
+      if(!card) return;
+      var sc = SCEN_BY_ID[card.getAttribute("data-id")];
+      if(sc) startCallFlow(sc);
+    });
+    $("btnSettings").addEventListener("click", openSettings);
+    $("btnPhrasebook").addEventListener("click", openPhrasebook);
+
+    // 전화 오는 화면
+    $("btnAccept").addEventListener("click", acceptCall);
+    $("btnDecline").addEventListener("click", declineCall);
+
+    // 통화 조작
+    $("btnHangup").addEventListener("click", hangUp);
+    $("btnReplay").addEventListener("click", function(){
+      if(!call || !curLine.en) return;
+      stopRecognitionIfAny();
+      if(call.phase === "listening"){ call.phase = "waiting"; setPhaseUI("waiting"); resetMicVisual(); }
+      speak(curLine.en, { rate: 0.92 });
+    });
+    $("btnSlow").addEventListener("click", function(){
+      if(!call || !curLine.en) return;
+      stopRecognitionIfAny();
+      if(call.phase === "listening"){ call.phase = "waiting"; setPhaseUI("waiting"); resetMicVisual(); }
+      speak(curLine.en, { rate: 0.74 });
+    });
+    $("btnMeaning").addEventListener("click", function(){
+      voiceShowKo = !voiceShowKo;
+      updateMeaningUI();
+      sfx("pop");
+    });
+    $("btnHintWords").addEventListener("click", function(){ revealHint(1); });
+    $("btnHintStarter").addEventListener("click", function(){ revealHint(2); });
+    $("btnHintExample").addEventListener("click", function(){ revealHint(3); });
+    $("btnFallback").addEventListener("click", submitFallback);
+    $("replyChips").addEventListener("click", function(e){
+      var btn = e.target.closest ? e.target.closest(".reply-chip") : null;
+      if(!btn || !call || call.phase !== "waiting") return;
+      var i = parseInt(btn.getAttribute("data-chip"), 10);
+      var r = hint.data.replies[i];
+      if(!r) return;
+      selectedChip = i;
+      var chips = $("replyChips").querySelectorAll(".reply-chip");
+      for(var k = 0; k < chips.length; k++) chips[k].classList.toggle("selected", k === i);
+      sfx("pop");
+      if(call.mode === "ai"){ var inp = $("aiTextInput"); if(inp) inp.value = r.en; }
+      stopRecognitionIfAny();
+      if(call.phase === "listening"){ call.phase = "waiting"; setPhaseUI("waiting"); resetMicVisual(); }
+      speak(r.en, { rate: 0.92 });
+      clearIdleTimer(); hideNudge(); resetIdleTimer();
+    });
+    $("btnMic").addEventListener("click", function(){
+      if(!call) return;
+      if(call.phase === "listening"){ finishListening(); return; }
+      if(call.phase !== "waiting") return;
+      startListening();
+    });
+    $("btnDone").addEventListener("click", function(){
+      if(call && call.phase === "listening") finishListening();
+    });
+    $("btnNext").addEventListener("click", nextTurn);
+    $("btnAiSend").addEventListener("click", aiSendText);
+    $("aiTextInput").addEventListener("keydown", function(e){ if(e.key === "Enter" || e.keyCode === 13){ e.preventDefault(); aiSendText(); } });
+
+    // 카메라
+    $("btnCam").addEventListener("click", toggleCamera);
+    $("pipBox").addEventListener("click", toggleCamera);
+
+    // 요약
+    $("notesList").addEventListener("click", function(e){
+      var btn = e.target.closest ? e.target.closest(".note-listen") : null;
+      if(!btn || !summaryCtx) return;
+      var i = parseInt(btn.getAttribute("data-note"), 10);
+      var n = summaryCtx.notes[i];
+      if(n){ ensureAudio(); speak(n.better, { rate: 0.92 }); }
+    });
+    $("mustListen").addEventListener("click", function(){ if(summaryCtx){ ensureAudio(); speak(summaryCtx.must.en, { rate: 0.92 }); } });
+    $("mustSlow").addEventListener("click", function(){ if(summaryCtx){ ensureAudio(); speak(summaryCtx.must.en, { rate: 0.74 }); } });
+    $("mustSave").addEventListener("click", toggleMustSave);
+    $("btnAgain").addEventListener("click", function(){
+      if(!summaryCtx) return;
+      var againId = summaryCtx.againId;
+      $("summaryOverlay").hidden = true;
+      syncBodyLock();
+      stopTTS();
+      if(againId === "ai") startCallFlow(AI_SCENARIO);
+      else if(SCEN_BY_ID[againId]) startCallFlow(SCEN_BY_ID[againId]);
+    });
+    $("btnHome").addEventListener("click", function(){
+      $("summaryOverlay").hidden = true;
+      stopTTS();
+      syncBodyLock();
+      renderHome();
+      window.scrollTo(0, 0);
+    });
+
+    // 모달 공통 닫기
+    document.querySelectorAll("[data-close]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        closeModal(btn.getAttribute("data-close"));
+        if(btn.getAttribute("data-close") === "settingsModal") stopTTS();
+      });
+    });
+    ["settingsModal", "phraseModal"].forEach(function(id){
+      $(id).addEventListener("click", function(e){
+        if(e.target === $(id)){ closeModal(id); if(id === "settingsModal") stopTTS(); }
+      });
+    });
+
+    // 설정
+    $("setPitch").addEventListener("input", function(){
+      $("pitchVal").textContent = parseFloat($("setPitch").value).toFixed(2);
+    });
+    $("btnVoicePreview").addEventListener("click", previewVoice);
+    $("setSave").addEventListener("click", saveSettings);
+    $("setReset").addEventListener("click", resetProgress);
+
+    // 표현장
+    $("phraseList").addEventListener("click", function(e){
+      var t = e.target;
+      if(!t || !t.getAttribute) return;
+      var listen = t.getAttribute("data-plisten");
+      var slow = t.getAttribute("data-pslow");
+      var rem = t.getAttribute("data-premove");
+      if(listen){ ensureAudio(); speak(listen, { rate: 0.92 }); }
+      else if(slow){ ensureAudio(); speak(slow, { rate: 0.74 }); }
+      else if(rem){
+        removePhrase(rem);
+        renderPhrasebook();
+        renderHome();
+        showToast("표현장에서 뺐어요.");
+      }
+    });
+
+    window.addEventListener("pagehide", function(){ stopCamera(); stopTTS(); stopRecognitionIfAny(); });
+  }
+
+  /* ============================================================
+     초기화
+  ============================================================ */
+  function init(){
+    loadState();
+    $("heroChar").innerHTML = CHAR_SVG;
+    $("incomingChar").innerHTML = CHAR_SVG;
+    $("videoChar").innerHTML = CHAR_SVG;
+    bindEvents();
+    renderHome();
+    updateCamUI();
+    setMood("idle");
+    syncBodyLock();
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+
+})();
+</script>
+</body>
+</html>
