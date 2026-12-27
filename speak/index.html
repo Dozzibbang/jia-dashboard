@@ -253,6 +253,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @keyframes acceptPulse{0%,100%{box-shadow:0 12px 26px rgba(31,154,123,.32),0 0 0 0 rgba(63,199,162,.45)}50%{box-shadow:0 12px 26px rgba(31,154,123,.32),0 0 0 14px rgba(63,199,162,0)}}
 .incoming-hint{font-size:13.5px;font-weight:800;color:var(--ink-soft)}
 
+/* 짧은 화면(아이패드 가로 등)에서 한 화면에 다 들어오도록 컴팩트 */
+@media (max-height:780px){
+  .video-frame{height:clamp(132px,21vh,188px);border-radius:22px}
+  .tutor-bubble{padding:10px 16px;border-radius:20px}
+  .tutor-en{font-size:clamp(17px,2.5vw,23px)}
+  .pill-btn{min-height:38px;padding:7px 14px}
+  .hint-tab{min-height:36px;padding:6px 13px}
+  .mic-btn,.done-btn{min-height:50px;padding:10px 22px;font-size:16px}
+  .hangup-btn{min-height:40px;padding:7px 22px;font-size:14px}
+}
 /* --- 통화 중 화면 --- */
 .active-screen{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
 .call-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:2px 4px}
@@ -269,13 +279,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .call-stage{
   flex:1;min-height:0;overflow-y:auto;width:100%;max-width:760px;margin:0 auto;
   display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.1vh,12px);
-  padding:4px 2px 6px;-webkit-overflow-scrolling:touch;
+  padding:4px 2px 10px;-webkit-overflow-scrolling:touch;
 }
+.call-stage > *{flex-shrink:0}
 
 /* --- 화상 프레임 --- */
 .video-area{width:100%;max-width:680px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .video-frame{
-  position:relative;width:100%;height:clamp(156px,26.5vh,264px);border-radius:28px;overflow:hidden;
+  position:relative;width:100%;height:clamp(146px,24vh,250px);border-radius:26px;overflow:hidden;
   border:3px solid #fff;box-shadow:0 16px 40px rgba(94,84,168,.20);
   background:
     radial-gradient(circle at 20% 14%, rgba(255,255,255,.96) 0, transparent 42%),
@@ -2010,7 +2021,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     };
     hint = { level: 0, data: { words: [], starter: "", replies: [] } };
     selectedChip = -1; micDenied = false; voiceShowKo = false; curLine = { en: "", ko: "" };
-    $("callModeTag").textContent = sc.id === "ai" ? "🤖 AI 자유대화" : sc.emoji + " " + sc.title;
+    $("callModeTag").textContent = (sc.id === "ai" ? "🤖 AI 자유대화" : sc.emoji + " " + sc.title) + " · v3";
     $("incomingLabel").textContent = sc.id === "ai" ? "📹 AI 친구 미아가 전화했어요!" : "📹 미아의 화상 전화가 왔어요!";
     $("incomingSub").textContent = sc.id === "ai"
       ? "미아랑 무슨 얘기든 자유롭게 영어로 수다 떨자! 💬"
@@ -2387,6 +2398,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     var c = call;
     clearSilenceTimer();
     clearMicWait();
+    sfx("pop");
     if(!s){
       if(c && c.phase === "listening"){ c.phase = "waiting"; setPhaseUI("waiting"); resetMicVisual(); }
       return;
@@ -2402,7 +2414,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     if(recognition){
       try{ recognition.stop(); }catch(e){}
       clearFinishWatch();
-      finishWatchTimer = setTimeout(function(){ forceStopAndFinalize(s, c); }, 280);
+      finishWatchTimer = setTimeout(function(){ forceStopAndFinalize(s, c); }, 250);
     } else {
       finalizeRecognition(s, c);
     }
@@ -2910,8 +2922,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       if(call.phase !== "waiting") return;
       startListening();
     });
-    $("btnDone").addEventListener("click", function(){
-      if(call && call.phase === "listening") finishListening();
+    $("btnDone").addEventListener("click", function(e){
+      if(e && e.preventDefault) e.preventDefault();
+      if(call && (call.phase === "listening" || activeRec)) finishListening();
     });
     $("btnNext").addEventListener("click", nextTurn);
     $("btnAiSend").addEventListener("click", aiSendText);
